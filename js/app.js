@@ -416,14 +416,14 @@ function drawSensors(){
 
 	drawCircularBar(
 	    sensorData[i].sRoll,
-	    180,
+	    360,
 	    40,
 	    2
 	);
 
 	drawCircularBar(
 	    sensorData[i].sYaw,
-	    180,
+	    360,
 	    37,
 	    2
 	);
