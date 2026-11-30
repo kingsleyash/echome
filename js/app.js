@@ -413,7 +413,7 @@ function drawSensors(){
 	    37,
 	    2
 	);
-/*
+
 	drawCircularBar(
 	    sensorData[i].gyroX,
 	    GYRO_MAX,
@@ -437,7 +437,7 @@ function drawSensors(){
 	    2,
 	    true
 	);
-*/
+
 
         p.pop();
     }
