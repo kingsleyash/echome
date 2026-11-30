@@ -180,6 +180,8 @@ function decodeIMU(data) {
 	const sPitch = view.getInt16(19, true) / 100.0;
 	const sYaw   = view.getInt16(21, true) / 100.0;
 
+	console.log(sPitch+' '+sRoll+' '+sYaw);
+
     // Front blue button: 1 = pressed, 0 = released
     const buttonA = view.getUint8(16);
 
