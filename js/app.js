@@ -117,13 +117,13 @@ function connectSensor(i) {
 
 			sensorData[i].buttonA = imu.buttonA;
 
-			sendToMax(i, "accelX", imu.accelX);
-			sendToMax(i, "accelY", imu.accelY);
-			sendToMax(i, "accelZ", imu.accelZ);
+			//sendToMax(i, "accelX", imu.accelX);
+			//sendToMax(i, "accelY", imu.accelY);
+			//sendToMax(i, "accelZ", imu.accelZ);
 
-			sendToMax(i, "gyroX", imu.gyroX);
-			sendToMax(i, "gyroY", imu.gyroY);
-			sendToMax(i, "gyroZ", imu.gyroZ);
+			//sendToMax(i, "gyroX", imu.gyroX);
+			//sendToMax(i, "gyroY", imu.gyroY);
+			//sendToMax(i, "gyroZ", imu.gyroZ);
 
 			sendToMax(i, "sPitch", imu.sPitch);
 			sendToMax(i, "sRoll", imu.sRoll);
