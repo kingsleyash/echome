@@ -115,6 +115,10 @@ function connectSensor(i) {
 			sensorData[i].accelY = imu.accelY;
 			sensorData[i].accelZ = imu.accelZ;
 
+			sensorData[i].sPitch = imu.sPitch;
+			sensorData[i].sRoll = imu.sRoll;
+			sensorData[i].sYaw = imu.sYaw;
+
 			sensorData[i].buttonA = imu.buttonA;
 
 			//sendToMax(i, "accelX", imu.accelX);
@@ -266,6 +270,9 @@ let s = function(p) {
 	        gyroX: 0,
 	        gyroY: 0,
 	        gyroZ: 0,
+			sPitch: 0,
+			sRoll: 0,
+			sYaw: 0,
 			buttonA: 0
 	    };
     }
