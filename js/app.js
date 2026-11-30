@@ -413,7 +413,7 @@ function drawSensors(){
 	);
 
 	drawCircularBar(
-	    sensorData[i].sYaw
+	    sensorData[i].sYaw,
 	    180,
 	    37,
 	    2
