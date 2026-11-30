@@ -125,6 +125,10 @@ function connectSensor(i) {
 			sendToMax(i, "gyroY", imu.gyroY);
 			sendToMax(i, "gyroZ", imu.gyroZ);
 
+			sendToMax(i, "sPitch", imu.sPitch);
+			sendToMax(i, "sRoll", imu.sRoll);
+			sendToMax(i, "sYaw", imu.sYaw);
+
 			sendToMax(i, "buttonA", imu.buttonA);
 		    //sendToMax(i, "timestamp", imu.timestamp);
 		};
@@ -153,7 +157,7 @@ function decodeIMU(data) {
         return null;
     }
 
-    if (view.byteLength < 17) {
+    if (view.byteLength < 23) {
         console.error(
             "IMU packet is only",
             view.byteLength,
@@ -172,17 +176,18 @@ function decodeIMU(data) {
     const gyroY = view.getInt16(12, true) / 10.0;
     const gyroZ = view.getInt16(14, true) / 10.0;
 
+	const sRoll  = view.getInt16(17, true) / 100.0;
+	const sPitch = view.getInt16(19, true) / 100.0;
+	const sYaw   = view.getInt16(21, true) / 100.0;
+
     // Front blue button: 1 = pressed, 0 = released
     const buttonA = view.getUint8(16);
 
     return {
         timestamp,
-        accelX,
-        accelY,
-        accelZ,
-        gyroX,
-        gyroY,
-        gyroZ,
+        accelX,accelY,accelZ,
+        gyroX,gyroY,gyroZ,
+		sPitch,sRoll,sYaw,
         buttonA
     };
 }
@@ -394,27 +399,27 @@ function drawSensors(){
         // -------------------------
 
 	drawCircularBar(
-    	sensorData[i].accelX,
-    	ACCEL_MAX,
+    	sensorData[i].sPitch,
+    	180,
     	43,
     	2
 	);
 
 	drawCircularBar(
-	    sensorData[i].accelY,
-	    ACCEL_MAX,
+	    sensorData[i].sRoll,
+	    180,
 	    40,
 	    2
 	);
 
 	drawCircularBar(
-	    sensorData[i].accelZ,
-	    ACCEL_MAX,
+	    sensorData[i].sYaw
+	    180,
 	    37,
 	    2
 	);
 
-	drawCircularBar(
+/*	drawCircularBar(
 	    sensorData[i].gyroX,
 	    GYRO_MAX,
 	    43,
@@ -437,7 +442,7 @@ function drawSensors(){
 	    2,
 	    true
 	);
-
+*/
 
         p.pop();
     }
