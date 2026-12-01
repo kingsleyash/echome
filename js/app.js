@@ -716,6 +716,7 @@ function processFolder(files) {
             filesLoaded[i]++;
         }
     });
+		
 }
 
 
