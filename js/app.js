@@ -610,11 +610,15 @@ function drawInputs() {
     //loadFile[i] = p.createFileInput(processFile);
 
 		// Create folder selection input
-		folderInput[i] = p.createFileInput(function(file) {
-		    processFolder(file, i);
-		}, true);
+		folderInput[i] = p.createFileInput(function() {}, true);
+
 		folderInput[i].elt.setAttribute("webkitdirectory", "");
 		folderInput[i].elt.setAttribute("directory", "");
+
+		folderInput[i].elt.addEventListener("change", function() {
+    	processFolder(i);
+		});
+
 		folderInput[i].position(
       rightX,
       startY + 3 * (controlHeight + rowGap)
@@ -704,9 +708,9 @@ function repositionInputs() {
 	}
 */
 
-function processFolder(file, sensor) {
 
-    const files = Array.from(folderInput[sensor].elt.files);
+function processFolder(sensor) {
+	  const files = Array.from(folderInput[sensor].elt.files);
 
     files.sort((a, b) => a.name.localeCompare(b.name));
 
