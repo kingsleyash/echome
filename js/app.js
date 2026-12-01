@@ -590,6 +590,10 @@ function drawInputs() {
     buffSelect[i].option('Hardwet', 5);
     buffSelect[i].option('Intiband', 6);
     buffSelect[i].option('User0', 7);
+		buffSelect[i].option('User1', 7);
+		buffSelect[i].option('User2', 7);
+		buffSelect[i].option('User3', 7);
+		buffSelect[i].option('User4', 7);
     buffSelect[i].changed(() => {
       current_sensor = i;
       buffChanged();
@@ -716,7 +720,7 @@ function processFolder(files) {
             filesLoaded[i]++;
         }
     });
-		
+
 }
 
 
