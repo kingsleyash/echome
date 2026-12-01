@@ -590,11 +590,11 @@ function drawInputs() {
     buffSelect[i].option('Feedbackclick', 4);
     buffSelect[i].option('Hardwet', 5);
     buffSelect[i].option('Intiband', 6);
-    buffSelect[i].option('User0', 7);
-		buffSelect[i].option('User1', 8);
-		buffSelect[i].option('User2', 9);
-		buffSelect[i].option('User3', 10);
-		buffSelect[i].option('User4', 11);
+    //buffSelect[i].option('User0', 7);
+		//buffSelect[i].option('User1', 8);
+		//buffSelect[i].option('User2', 9);
+		//buffSelect[i].option('User3', 10);
+		//buffSelect[i].option('User4', 11);
     buffSelect[i].changed(() => {
       current_sensor = i;
       buffChanged();
@@ -624,7 +624,20 @@ function drawInputs() {
       rightX,
       startY + 3 * (controlHeight + rowGap)
     );
-    //folderInput[i].hide();
+    folderInput[i].hide();
+
+		// Create a visible button
+		folderButton[i] = p.createButton("Choose Folder");
+		folderButton[i].position(
+			rightX,
+			startY + 3 * (controlHeight + rowGap)
+		);
+		folderButton[i].size(colWidth, controlHeight);
+
+		// Button opens the folder selector
+		folderButton[i].mousePressed(() => {
+    	folderInput[i].elt.click();
+		});
 
 		loadFile[i] = p.createFileInput(function(file) {
     		processFile(file, "user0", i);
