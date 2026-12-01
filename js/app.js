@@ -82,6 +82,10 @@ function connectSensor(i) {
 
 		onDisconnected[i]=(function() {
 		  console.log("Device got disconnected: "+sensor_nums[i]);
+			midiOn[i] = 0;
+			sendToMax(i, "midi_on", 0);
+			buffOn[i] = 0;
+			sendToMax(i, "buff_on", 0);
 		});
 
 		handlePitches[i]=(function(data){
@@ -193,7 +197,7 @@ function decodeIMU(data) {
         timestamp,
         accelX,accelY,accelZ,
         gyroX,gyroY,gyroZ,
-		sPitch,sRoll,sYaw,
+				sPitch,sRoll,sYaw,
         buttonA
     };
 }
@@ -514,7 +518,7 @@ function drawInputs() {
 
   for (let i = 0; i < num_sensors; i++) {
     const x = startX + i * (boxWidth + gap);
-	  
+
 
     // Two columns, matching the indicator boxes
   	const padding = 5 * scale;
@@ -651,8 +655,8 @@ function repositionInputs() {
     );
   }
 }
-	
-	
+
+
 	function processFile(file) {
 		//const objectURL = URL.createObjectURL(file);
 		console.log("Loaded: " + file.name + " " + file.type + " " + file.data);
@@ -893,25 +897,25 @@ function drawCircularBar(value, maxValue, radius, thickness, bottom = false){
 	    };
 
 		  const { margin, gap, boxWidth, scale, boxY } = getSensorLayout();
-		
+
 		  // Centre the group of sensor boxes
 		  const totalWidth =
 		    num_sensors * boxWidth + (num_sensors - 1) * gap;
 		  const startX = Math.max(margin, (innerWidth - totalWidth) / 2);
-		
+
 		  for (let i = 0; i < num_sensors; i++) {
 		    const x = startX + i * (boxWidth + gap);
-			
 
 
-			
-		
+
+
+
 		  const indicatorSize = Math.min(50 * scale, boxWidth * 0.3);
 		  const indicatorY = boxY + 50 * scale;
 		  const indicatorGap = 10 * scale;
 		  const totalIndicatorsWidth = 2 * indicatorSize + indicatorGap;
 		  const firstIndicatorX = x + (boxWidth - totalIndicatorsWidth) / 2;
-		
+
 		  // MIDI indicator: left square
 		  if (
 		    p.mouseX >= firstIndicatorX &&
@@ -920,11 +924,11 @@ function drawCircularBar(value, maxValue, radius, thickness, bottom = false){
 		    p.mouseY <= indicatorY + indicatorSize
 		  ) {
 		    midiOn[i] = midiOn[i] ? 0 : 1;
-		
+
 		    console.log(
 		      'midi ' + (midiOn[i] ? 'on ' : 'off ') + sensor_nums[i]
 		    );
-		
+
 		    sendToMax(i, "midi_on", midiOn[i]);
 		    break;
 		  }
@@ -939,16 +943,16 @@ function drawCircularBar(value, maxValue, radius, thickness, bottom = false){
 	    p.mouseY <= indicatorY + indicatorSize
 	  ) {
 	    buffOn[i] = buffOn[i] ? 0 : 1;
-	
+
 	    console.log(
 	      'buff ' + (buffOn[i] ? 'on ' : 'off ') + sensor_nums[i]
 	    );
-	
+
 	    sendToMax(i, "buff_on", buffOn[i]);
 	    break;
 	  }
 	}
-			
+
 		}
   }
 };
@@ -1026,7 +1030,7 @@ async function main() { // Note that main is an async function to support async 
             	}
         		});
     		}
-			
+
 			loading+=1;
 			console.log("Loaded " + loading + " out of " + num_sensors);
 		}
