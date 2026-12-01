@@ -710,6 +710,8 @@ function processFolder(file, sensor) {
 
     files.sort((a, b) => a.name.localeCompare(b.name));
 
+		filesLoaded[sensor]=0;
+
     files.forEach(file => {
 
         if (file.type.startsWith("audio/")) {
