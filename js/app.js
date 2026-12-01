@@ -20,6 +20,7 @@ let buffVol = [];
 let scaleSelect = [];
 let loadFile = [];
 let folderInput = [];
+let folderButton = [];
 let filesLoaded = [];
 let userBufferNames = [];
 
