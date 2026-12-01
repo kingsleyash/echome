@@ -633,7 +633,7 @@ function drawInputs() {
 			rightX,
 			startY + 3 * (controlHeight + rowGap)
 		);
-		folderButton[i].size(colWidth, controlHeight);
+		folderButton[i].size(colWidth*2, controlHeight);
 
 		// Button opens the folder selector
 		folderButton[i].mousePressed(() => {
