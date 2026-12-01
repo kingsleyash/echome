@@ -610,7 +610,9 @@ function drawInputs() {
     //loadFile[i] = p.createFileInput(processFile);
 
 		// Create folder selection input
-		folderInput[i] = p.createFileInput(processFolder, true);
+		folderInput[i] = p.createFileInput(function(file) {
+		    processFolder(file, i);
+		}, true);
 		folderInput[i].elt.setAttribute("webkitdirectory", "");
 		folderInput[i].elt.setAttribute("directory", "");
 		folderInput[i].position(
@@ -620,7 +622,7 @@ function drawInputs() {
     //folderInput[i].hide();
 
 		loadFile[i] = p.createFileInput(function(file) {
-    		processFile(file, "user" + i);
+    		processFile(file, "user0", i);
 		});
     loadFile[i].position(
       rightX,
@@ -702,57 +704,51 @@ function repositionInputs() {
 	}
 */
 
-function processFolder() {
+function processFolder(file, sensor) {
 
-		const files = Array.from(folderInput[i].elt.files);
+    const files = Array.from(folderInput[sensor].elt.files);
 
-    // Sort alphabetically
     files.sort((a, b) => a.name.localeCompare(b.name));
+
+    let bufferNumber = 1;
 
     files.forEach(file => {
 
-        // Only load audio files
         if (file.type.startsWith("audio/")) {
 
-            const bufferName = "user" + filesLoaded[i];
+            const bufferName = "user" + bufferNumber;
 
-            console.log("Loading " + file.name + " into " + bufferName);
+            console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
 
-            processFile(file, bufferName);
+            processFile(file, bufferName, sensor);
 
-            filesLoaded[i]++;
+            bufferNumber++;
         }
     });
-
 }
 
 
-	function processFile(file, bufferName) {
-    console.log("Loading: " + file.name + " into " + bufferName);
-
+function processFile(file, bufferName, sensor) {
     const sound = p.loadSound(file, function(sound) {
-        onceLoaded(sound, bufferName);
+        onceLoaded(sound, bufferName, sensor);
     });
 }
 
-function onceLoaded(sound, bufferName) {
+function onceLoaded(sound, bufferName, sensor) {
     const reader = new FileReader();
     reader.readAsArrayBuffer(sound.getBlob());
 
     reader.onloadend = () => {
-        console.log("Data File Loaded: " + bufferName);
-
         context.decodeAudioData(reader.result, function(buffer) {
-            twiceLoaded(buffer, bufferName);
+            twiceLoaded(buffer, bufferName, sensor);
         });
     };
 }
 
-function twiceLoaded(buffer, bufferName) {
-    console.log("Audio File Loaded: " + bufferName);
-
-    device[current_sensor].setDataBuffer(bufferName, buffer);
+function twiceLoaded(buffer, bufferName, sensor) {
+    device[sensor].setDataBuffer(bufferName, buffer);
 }
+
 
   function midiChanged() {
     //let midiSelection = midiSelect[current_sensor].value();
