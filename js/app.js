@@ -617,7 +617,7 @@ function drawInputs() {
       rightX,
       startY + 3 * (controlHeight + rowGap)
     );
-    folderInput[i].hide();
+    //folderInput[i].hide();
 
 		loadFile[i] = p.createFileInput(function(file) {
     		processFile(file, "user" + i);
