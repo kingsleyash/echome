@@ -19,6 +19,8 @@ let buffSelect = [];
 let buffVol = [];
 let scaleSelect = [];
 let loadFile = [];
+let folderInput = [];
+let filesLoaded = [];
 
 let loading = 0;
 let prev_time = 0;
@@ -602,6 +604,17 @@ function drawInputs() {
 
     // File upload: right column
     //loadFile[i] = p.createFileInput(processFile);
+
+		// Create folder selection input
+		folderInput[i] = p.createFileInput(processFolder, true);
+		folderInput[i].elt.setAttribute("webkitdirectory", "");
+		folderInput[i].elt.setAttribute("directory", "");
+		folderInput[i].position(
+      rightX,
+      startY + 3 * (controlHeight + rowGap)
+    );
+    folderInput[i].hide();
+
 		loadFile[i] = p.createFileInput(function(file) {
     		processFile(file, "user" + i);
 		});
@@ -684,6 +697,28 @@ function repositionInputs() {
 						device[current_sensor].setDataBuffer(bufferId, buffer);
 	}
 */
+
+function processFolder(files) {
+
+    //let bufferNumber = 1;
+
+    files.forEach(file => {
+
+        // Only load audio files
+        if (file.type.startsWith("audio/")) {
+
+            const bufferName = "user" + filesLoaded[i];
+
+            console.log("Loading " + file.name + " into " + bufferName);
+
+            processFile(file, bufferName);
+
+            filesLoaded[i]++;
+        }
+    });
+}
+
+
 	function processFile(file, bufferName) {
     console.log("Loading: " + file.name + " into " + bufferName);
 
