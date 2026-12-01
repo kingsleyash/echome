@@ -702,7 +702,7 @@ function repositionInputs() {
 	}
 */
 
-function processFolder(files) {
+function processFolder() {
 
 		const files = Array.from(folderInput.elt.files);
 
