@@ -25,7 +25,7 @@ let prev_time = 0;
 
 let m=0;
 
-const bufferId = "user";
+//const bufferId = "user";
 
 const characteristicsUUID = {
 	pitch:"19b10011-e8f2-537e-4f6c-d104768a1214",
@@ -587,7 +587,7 @@ function drawInputs() {
     buffSelect[i].option('Feedbackclick', 4);
     buffSelect[i].option('Hardwet', 5);
     buffSelect[i].option('Intiband', 6);
-    buffSelect[i].option('User', 7);
+    buffSelect[i].option('User0', 7);
     buffSelect[i].changed(() => {
       current_sensor = i;
       buffChanged();
@@ -601,7 +601,10 @@ function drawInputs() {
     buffVol[i].hide();
 
     // File upload: right column
-    loadFile[i] = p.createFileInput(processFile);
+    //loadFile[i] = p.createFileInput(processFile);
+		loadFile[i] = p.createFileInput(function(file) {
+    		processFile(file, "user" + i);
+		});
     loadFile[i].position(
       rightX,
       startY + 2 * (controlHeight + rowGap)
@@ -656,7 +659,7 @@ function repositionInputs() {
   }
 }
 
-
+/*
 	function processFile(file) {
 		//const objectURL = URL.createObjectURL(file);
 		console.log("Loaded: " + file.name + " " + file.type + " " + file.data);
@@ -680,6 +683,33 @@ function repositionInputs() {
 			console.log("Audio File Loaded"); // readyState will be 2
 						device[current_sensor].setDataBuffer(bufferId, buffer);
 	}
+*/
+	function processFile(file, bufferName) {
+    console.log("Loading: " + file.name + " into " + bufferName);
+
+    const sound = p.loadSound(file, function(sound) {
+        onceLoaded(sound, bufferName);
+    });
+}
+
+function onceLoaded(sound, bufferName) {
+    const reader = new FileReader();
+    reader.readAsArrayBuffer(sound.getBlob());
+
+    reader.onloadend = () => {
+        console.log("Data File Loaded: " + bufferName);
+
+        context.decodeAudioData(reader.result, function(buffer) {
+            twiceLoaded(buffer, bufferName);
+        });
+    };
+}
+
+function twiceLoaded(buffer, bufferName) {
+    console.log("Audio File Loaded: " + bufferName);
+
+    device[current_sensor].setDataBuffer(bufferName, buffer);
+}
 
   function midiChanged() {
     //let midiSelection = midiSelect[current_sensor].value();
