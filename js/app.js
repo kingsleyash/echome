@@ -704,7 +704,10 @@ function repositionInputs() {
 
 function processFolder(files) {
 
-    //let bufferNumber = 1;
+		const files = Array.from(folderInput.elt.files);
+
+    // Sort alphabetically
+    files.sort((a, b) => a.name.localeCompare(b.name));
 
     files.forEach(file => {
 
