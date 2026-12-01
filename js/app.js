@@ -526,8 +526,8 @@ function drawInputs() {
   	const padding = 5 * scale;
   	const colWidth = (boxWidth - 4 * padding) / 4;
 
-	const leftX = x + boxWidth * 0.25 - colWidth / 2;
-	const rightX = x + boxWidth * 0.75 - colWidth / 2;
+		const leftX = x + boxWidth * 0.25 - colWidth / 2;
+		const rightX = x + boxWidth * 0.75 - colWidth / 2;
 
     const controlHeight = 20 * scale;
     const rowGap = 5 * scale;
@@ -710,19 +710,18 @@ function processFolder(file, sensor) {
 
     files.sort((a, b) => a.name.localeCompare(b.name));
 
-    let bufferNumber = 1;
-
     files.forEach(file => {
 
         if (file.type.startsWith("audio/")) {
 
-            const bufferName = "user" + bufferNumber;
+            const bufferName = "user" + filesLoaded[sensor];
 
             console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
 
             processFile(file, bufferName, sensor);
 
-            bufferNumber++;
+            filesLoaded[sensor]++;
+						//bufferNumber++;
         }
     });
 }
