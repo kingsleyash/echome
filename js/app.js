@@ -21,6 +21,7 @@ let scaleSelect = [];
 let loadFile = [];
 let folderInput = [];
 let filesLoaded = [];
+let userBufferNames = [];
 
 let loading = 0;
 let prev_time = 0;
@@ -708,28 +709,28 @@ function repositionInputs() {
 	}
 */
 
-
 function processFolder(sensor) {
-	  const files = Array.from(folderInput[sensor].elt.files);
-
+    const files = Array.from(folderInput[sensor].elt.files);
     files.sort((a, b) => a.name.localeCompare(b.name));
 
-		filesLoaded[sensor]=0;
+    userBufferNames[sensor] = [];
+
+    filesLoaded[sensor]=0;
 
     files.forEach(file => {
-
         if (file.type.startsWith("audio/")) {
-
             const bufferName = "user" + filesLoaded[sensor];
+						console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
 
-            console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
+            // Store filename for the select menu
+            userBufferNames[sensor].push(file.name);
 
             processFile(file, bufferName, sensor);
-
             filesLoaded[sensor]++;
-						//bufferNumber++;
         }
     });
+
+    updateBufferSelect(sensor);
 }
 
 
@@ -752,6 +753,24 @@ function onceLoaded(sound, bufferName, sensor) {
 
 function twiceLoaded(buffer, bufferName, sensor) {
     device[sensor].setDataBuffer(bufferName, buffer);
+}
+
+function updateBufferSelect(sensor) {
+
+    // Remove existing user buffer options
+    buffSelect[sensor].elt.querySelectorAll(".user-buffer").forEach(option => {
+        option.remove();
+    });
+
+    // Add the newly loaded filenames
+    userBufferNames[sensor].forEach((filename, index) => {
+        const option = document.createElement("option");
+        option.text = filename;
+        option.value = index + 7;  // User buffers start at 7
+        option.className = "user-buffer";
+
+        buffSelect[sensor].elt.add(option);
+    });
 }
 
 
