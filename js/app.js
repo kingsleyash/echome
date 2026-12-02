@@ -614,6 +614,8 @@ function drawInputs() {
       scaleChanged();
     });
 
+    scaleSelect[i].hide();
+
     // Buffer selection
     buffSelect[i] = p.createSelect();
     buffSelect[i].position(rightX, startY);
@@ -657,6 +659,8 @@ function drawInputs() {
       folderInput[i].elt.click();
     });
 
+		folderButton[i].hide();
+
 		filesLoaded[i]=0;
     // Individual file selection
     loadFile[i] = p.createFileInput(function(file) {
@@ -681,6 +685,8 @@ function drawInputs() {
     fileButton[i].mousePressed(() => {
       loadFile[i].elt.click();
     });
+
+		fileButton[i].hide();
 
   }
 
@@ -765,7 +771,7 @@ function processFolder(sensor) {
 
     const files = Array.from(folderInput[sensor].elt.files);
     files.sort((a, b) => a.name.localeCompare(b.name));
-      
+
     files.forEach(file => {
 
         if (file.type.startsWith("audio/")) {
@@ -917,7 +923,7 @@ function drawSensorSettings() {
 
     // Indicator dimensions and positions
     const indicatorSize = Math.min(50 * scale, boxWidth * 0.3);
-    const indicatorY = y + 50 * scale;
+    const indicatorY = y + 40 * scale;
     const indicatorGap = 10 * scale;
 
     const totalIndicatorsWidth =
@@ -1070,14 +1076,15 @@ p.mousePressed = function() {
         connectAndStartNotify(i);
 
         midiSelect[current_sensor].show();
-        midiSelect[current_sensor].value(midiSelect[current_sensor].value());
+        //midiSelect[current_sensor].value(midiSelect[current_sensor].value());
         buffSelect[current_sensor].show();
-        buffSelect[current_sensor].value(buffSelect[current_sensor].value());
+        //buffSelect[current_sensor].value(buffSelect[current_sensor].value());
         midiVol[current_sensor].show();
         //buffVol[current_sensor].show();
         scaleSelect[current_sensor].show();
-        scaleSelect[current_sensor].value(scaleSelect[current_sensor].value());
-        loadFile[current_sensor].show();
+        //scaleSelect[current_sensor].value(scaleSelect[current_sensor].value());
+        fileButton[current_sensor].show();
+				folderButton[current_sensor].show();
       }
     }
 
