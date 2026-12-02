@@ -377,7 +377,7 @@ let s = function(p) {
         p.stroke(0, 200, 0);
     }
 
-    p.strokeWeight(10 * scale);
+    p.strokeWeight(5 * scale);
     p.circle(0, 0, (innerHeight / 6) * scale);
 
     p.textSize(20 * scale);
@@ -402,8 +402,8 @@ let s = function(p) {
 
 	    for (let i = 0; i < num_sensors; i++) {
 
-	        let x = 200 * scale * p.sin(i * (p.TWO_PI / num_sensors));
-	        let y = 200 * scale * p.cos(i * (p.TWO_PI / num_sensors));
+	        let x = 100 * scale * p.sin(i * (p.TWO_PI / num_sensors));
+	        let y = 100 * scale * p.cos(i * (p.TWO_PI / num_sensors));
 
 	        p.push();
 
