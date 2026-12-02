@@ -682,38 +682,6 @@ function drawInputs() {
 }
 
 
-		//Create file selection input
-		loadFile[i] = p.createFileInput(function(file) {
-			  const bufferName = "user" + filesLoaded[i];
-    		//processFile(file, bufferName, i);
-				processFile(file, bufferName, sensor, file.name);
-		});
-
-
-
-    loadFile[i].position(
-      rightX,
-      startY + 2 * (controlHeight + rowGap)
-    );
-    loadFile[i].hide();
-
-		// Create a visible button
-		fileButton[i] = p.createButton("Choose File");
-		fileButton[i].position(
-			rightX,
-			startY + 2 * (controlHeight + rowGap)
-		);
-		fileButton[i].size(colWidth*2, controlHeight);
-
-		// Button opens the folder selector
-		fileButton[i].mousePressed(() => {
-			loadFile[i].elt.click();
-		});
-
-  }
-
-   repositionInputs();
-}
 
 function repositionInputs() {
 
