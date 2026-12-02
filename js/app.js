@@ -720,7 +720,7 @@ function repositionInputs() {
     const rowGap = 7 * scale;
 
     // Shift controls down by the additional gap
-    const startY = y + 100 * scale;
+    const startY = y + 110 * scale;
 
     // MIDI instrument
     midiSelect[i].position(leftX, startY);
@@ -932,38 +932,44 @@ function drawSensorSettings() {
 		// label
 		p.noStroke();
 		p.fill(0, 102, 153);
-		p.text(
-			'MIDI',
-			firstIndicatorX-indicatorSize,
-      indicatorY,
-		);
+		p.textAlign(p.CENTER, p.CENTER);
 
-    p.fill(midiOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
-    p.rect(
-      firstIndicatorX,
-      indicatorY,
-      indicatorSize,
-      indicatorSize
-    );
-
-    // Buffer indicator
-
-		// label
+		// MIDI label
 		p.noStroke();
 		p.fill(0, 102, 153);
 		p.text(
-			'Buffer',
-			firstIndicatorX + (2*indicatorSize) + (2*indicatorGap),
-			indicatorY,
+		  'MIDI',
+		  firstIndicatorX - (2 * indicatorGap) - (indicatorSize / 2),
+		  indicatorY + (indicatorSize / 2)
 		);
 
-    p.fill(buffOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
-    p.rect(
-      firstIndicatorX + indicatorSize + indicatorGap,
-      indicatorY,
-      indicatorSize,
-      indicatorSize
-    );
+		// MIDI indicator
+		p.fill(midiOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
+		p.rect(
+		  firstIndicatorX,
+		  indicatorY,
+		  indicatorSize,
+		  indicatorSize
+		);
+
+		// Buffer indicator
+		p.fill(buffOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
+		p.rect(
+		  firstIndicatorX + indicatorSize + indicatorGap,
+		  indicatorY,
+		  indicatorSize,
+		  indicatorSize
+		);
+
+		// Buffer label
+		p.noStroke();
+		p.fill(0, 102, 153);
+		p.text(
+		  'Buffer',
+		  firstIndicatorX + (2 * indicatorSize) + (3 * indicatorGap) + (indicatorSize / 2),
+		  indicatorY + (indicatorSize / 2)
+		);
+		
   }
 }
 
