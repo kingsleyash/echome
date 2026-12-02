@@ -115,13 +115,13 @@ function connectSensor(i) {
 
 		    if (!imu) return;
 
-			sensorData[i].gyroX = imu.gyroX;
-			sensorData[i].gyroY = imu.gyroY;
-			sensorData[i].gyroZ = imu.gyroZ;
+			//sensorData[i].gyroX = imu.gyroX;
+			//sensorData[i].gyroY = imu.gyroY;
+			//sensorData[i].gyroZ = imu.gyroZ;
 
-			sensorData[i].accelX = imu.accelX;
-			sensorData[i].accelY = imu.accelY;
-			sensorData[i].accelZ = imu.accelZ;
+			//sensorData[i].accelX = imu.accelX;
+			//sensorData[i].accelY = imu.accelY;
+			//sensorData[i].accelZ = imu.accelZ;
 
 			sensorData[i].sPitch = imu.sPitch;
 			sensorData[i].sRoll = imu.sRoll;
@@ -680,7 +680,7 @@ function repositionInputs() {
     midiSelect[i].size(colWidth, controlHeight);
 
     midiVol[i].position(leftX, startY + controlHeight + rowGap);
-    midiVol[i].size(colWidth);
+    midiVol[i].size(3*colWidth);
 
     scaleSelect[i].position(
       leftX, startY + 2 * (controlHeight + rowGap)
@@ -696,6 +696,12 @@ function repositionInputs() {
     loadFile[i].position(
       rightX, startY + 2 * (controlHeight + rowGap)
     );
+
+		folderButton[i].position(
+			rightX, startY + 3 * (controlHeight + rowGap)
+		);
+		folderButton[i].size(colWidth*2, controlHeight);
+
   }
 }
 
