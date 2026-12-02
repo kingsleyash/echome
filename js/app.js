@@ -570,7 +570,7 @@ function drawInputs() {
     // MIDI instrument
     midiSelect[i] = p.createSelect();
     midiSelect[i].position(leftX, startY);
-    midiSelect[i].size(colWidth, controlHeight);
+    midiSelect[i].size(colWidth*2, controlHeight);
 
     midiSelect[i].option('Harp', 0);
     midiSelect[i].option('Piano', 1);
@@ -600,7 +600,7 @@ function drawInputs() {
       leftX,
       startY + 2 * (controlHeight + rowGap)
     );
-    scaleSelect[i].size(colWidth, controlHeight);
+    scaleSelect[i].size(colWidth*2, controlHeight);
 
     scaleSelect[i].option('Major', 0);
     scaleSelect[i].option('Minor', 1);
@@ -617,7 +617,7 @@ function drawInputs() {
     // Buffer selection
     buffSelect[i] = p.createSelect();
     buffSelect[i].position(rightX, startY);
-    buffSelect[i].size(colWidth, controlHeight);
+    buffSelect[i].size(colWidth*2, controlHeight);
 
     buffSelect[i].option('Garden', 0);
     buffSelect[i].option('Birds', 1);
@@ -657,6 +657,7 @@ function drawInputs() {
       folderInput[i].elt.click();
     });
 
+		filesLoaded[i]=0;
     // Individual file selection
     loadFile[i] = p.createFileInput(function(file) {
 
@@ -716,9 +717,7 @@ function repositionInputs() {
 
     const startY = y + 130 * scale;
 
-    // MIDI instrument
-    midiSelect[i].position(leftX, startY);
-    midiSelect[i].size(colWidth, controlHeight);
+
 
     // MIDI volume
     midiVol[i].position(
@@ -727,16 +726,20 @@ function repositionInputs() {
     );
     midiVol[i].size(3 * colWidth);
 
+		// MIDI instrument
+		midiSelect[i].position(leftX, startY);
+		midiSelect[i].size(colWidth*2, controlHeight);
+
     // Scale
     scaleSelect[i].position(
       leftX,
       startY + 2 * (controlHeight + rowGap)
     );
-    scaleSelect[i].size(colWidth, controlHeight);
+    scaleSelect[i].size(colWidth*2, controlHeight);
 
     // Buffer selection
     buffSelect[i].position(rightX, startY);
-    buffSelect[i].size(colWidth, controlHeight);
+    buffSelect[i].size(colWidth*2, controlHeight);
 
     // File button
     fileButton[i].position(
