@@ -657,8 +657,6 @@ function drawInputs() {
       folderInput[i].elt.click();
     });
 
-		filesLoaded[i]=0;
-
     // Individual file selection
     loadFile[i] = p.createFileInput(function(file) {
 
@@ -893,7 +891,7 @@ function updateBufferSelect(sensor) {
     //p.text('master volume', 110, 345);
 
 		p.textAlign(p.LEFT, p.TOP);
-		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-120, (innerHeight-210), 240, 430);
+		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-125, (innerHeight-200), 240, 430);
 
   }
 
@@ -1203,7 +1201,10 @@ p.mousePressed = function() {
       }
     }
   }
+}
 };
+
+
 
 let myp5 = new p5(s);
 
