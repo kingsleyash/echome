@@ -690,8 +690,8 @@ function repositionInputs() {
     buffSelect[i].position(rightX, startY);
     buffSelect[i].size(colWidth, controlHeight);
 
-    buffVol[i].position(rightX, startY + controlHeight + rowGap);
-    buffVol[i].size(colWidth);
+    //buffVol[i].position(rightX, startY + controlHeight + rowGap);
+    //buffVol[i].size(colWidth);
 
     loadFile[i].position(
       rightX, startY + 2 * (controlHeight + rowGap)
