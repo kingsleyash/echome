@@ -705,25 +705,22 @@ function repositionInputs() {
 
     // Control dimensions
     const padding = 5 * scale;
-
-    // Slightly reduce control width
     const colWidth = (boxWidth - 4 * padding) / 4;
     const controlWidth = colWidth * 1.8;
     const controlHeight = 17 * scale;
 
-    // Maintain existing horizontal gap
+    // Horizontal layout
     const horizontalGap = 2 * padding;
-
-    // Centre the two columns and their gap within the box
     const totalWidth = controlWidth * 2 + horizontalGap;
+
     const leftX = x + (boxWidth - totalWidth) / 2;
     const rightX = leftX + controlWidth + horizontalGap;
 
-    // Maintain vertical gap
-    const rowGap = 5 * scale;
+    // Increased vertical gap
+    const rowGap = 10 * scale;
 
-    // Shift the whole group upwards
-    const startY = y + 115 * scale;
+    // Shift controls down by the additional gap
+    const startY = y + 120 * scale;
 
     // MIDI instrument
     midiSelect[i].position(leftX, startY);
@@ -754,12 +751,12 @@ function repositionInputs() {
     );
     folderButton[i].size(controlWidth, controlHeight);
 
-    // MIDI volume slider at the bottom
+    // MIDI volume - full width below folder button
     midiVol[i].position(
       leftX,
-      startY + 2 * (controlHeight + rowGap)
+      startY + 3 * (controlHeight + rowGap)
     );
-    midiVol[i].size(controlWidth);
+    midiVol[i].size(controlWidth * 2 + horizontalGap);
 
   }
 }
