@@ -445,30 +445,30 @@ function drawSensors(){
 	    2
 	);
 
-/*	drawCircularBar(
-	    sensorData[i].gyroX,
-	    GYRO_MAX,
+	drawCircularBar(
+	    sensorData[i].aPitch,
+	    180,
 	    43,
 	    2,
 	    true
 	);
 
 	drawCircularBar(
-	    sensorData[i].gyroY,
-	    GYRO_MAX,
+	    sensorData[i].aRoll,
+	    360,
 	    40,
 	    2,
 	    true
 	);
 
 	drawCircularBar(
-	    sensorData[i].gyroZ,
-	    GYRO_MAX,
+	    sensorData[i].aYaw,
+	    360,
 	    37,
 	    2,
 	    true
 	);
-*/
+
 
         p.pop();
     }
