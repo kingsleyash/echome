@@ -707,7 +707,7 @@ function repositionInputs() {
     const padding = 5 * scale;
     const colWidth = (boxWidth - 4 * padding) / 4;
     const controlWidth = colWidth * 1.8;
-    const controlHeight = 20 * scale;
+    const controlHeight = 19 * scale;
 
     // Horizontal layout
     const horizontalGap = 2 * padding;
@@ -717,7 +717,7 @@ function repositionInputs() {
     const rightX = leftX + controlWidth + horizontalGap;
 
     // Increased vertical gap
-    const rowGap = 8 * scale;
+    const rowGap = 7 * scale;
 
     // Shift controls down by the additional gap
     const startY = y + 140 * scale;
