@@ -483,7 +483,7 @@ function drawSensors(){
     }
   }
 
-function getSensorLayout() {
+/*function getSensorLayout() {
   const margin = 10;
   const gap = 8;
   const bottomMargin = 20;
@@ -510,6 +510,26 @@ function getSensorLayout() {
     boxHeight,
     scale,
     boxY
+  };
+}
+*/
+
+function getSensorLayout() {
+
+  const margin = 10;
+  const gap = 8;
+
+  const boxHeight = innerHeight / 4;
+  const boxWidth = innerWidth * 0.15;
+
+  const scale = Math.min(1, boxWidth / 200, boxHeight / 200);
+
+  return {
+    margin,
+    gap,
+    boxWidth,
+    boxHeight,
+    scale
   };
 }
 
@@ -859,7 +879,7 @@ function updateBufferSelect(sensor) {
 
   }
 
-
+/*
 function drawSensorSettings() {
 
   const { margin, gap, boxWidth, boxHeight, scale, boxY } =
@@ -920,6 +940,75 @@ function drawSensorSettings() {
     );
   }
 }
+*/
+
+function drawSensorSettings() {
+
+  const { margin, gap, boxWidth, boxHeight, scale } =
+    getSensorLayout();
+
+  p.strokeWeight(2);
+  p.textAlign(p.CENTER, p.CENTER);
+  p.textSize(24 * scale);
+
+  for (let i = 0; i < num_sensors; i++) {
+
+    // Determine column and row
+    const column = Math.floor(i / 4);
+    const row = i % 4;
+
+    // Box position
+    const x = column === 0
+      ? margin
+      : innerWidth - boxWidth - margin;
+
+    const y = row * boxHeight;
+
+    // Box outline
+    p.stroke(p.color(0, 102, 153));
+    p.noFill();
+    p.rect(x, y, boxWidth, boxHeight);
+
+    // Sensor label
+    p.noStroke();
+    p.fill(0, 102, 153);
+    p.text(
+      'sensor ' + sensor_nums[i],
+      x + boxWidth / 2,
+      y + 20 * scale
+    );
+
+    // Indicator dimensions and positions
+    const indicatorSize = Math.min(50 * scale, boxWidth * 0.3);
+    const indicatorY = y + 50 * scale;
+    const indicatorGap = 10 * scale;
+
+    const totalIndicatorsWidth =
+      2 * indicatorSize + indicatorGap;
+
+    const firstIndicatorX =
+      x + (boxWidth - totalIndicatorsWidth) / 2;
+
+    // MIDI indicator
+    p.fill(midiOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
+    p.rect(
+      firstIndicatorX,
+      indicatorY,
+      indicatorSize,
+      indicatorSize
+    );
+
+    // Buffer indicator
+    p.fill(buffOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
+    p.rect(
+      firstIndicatorX + indicatorSize + indicatorGap,
+      indicatorY,
+      indicatorSize,
+      indicatorSize
+    );
+  }
+}
+
 
   function getInputs(){
     // Use the slider as a grayscale value.
