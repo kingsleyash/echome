@@ -402,8 +402,8 @@ let s = function(p) {
 
 	    for (let i = 0; i < num_sensors; i++) {
 
-	        let x = 100 * scale * p.sin(i * (p.TWO_PI / num_sensors));
-	        let y = 100 * scale * p.cos(i * (p.TWO_PI / num_sensors));
+	        let x = (innerWidth/10) * scale * p.sin(i * (p.TWO_PI / num_sensors));
+	        let y = (innerHeight/10) * scale * p.cos(i * (p.TWO_PI / num_sensors));
 
 	        p.push();
 
@@ -489,8 +489,8 @@ function drawConnections() {
 
 	    for (let i = 0; i < num_sensors; i++) {
 
-	        let x = 200 * scale * p.sin(i * (p.TWO_PI / num_sensors));
-	        let y = 200 * scale * p.cos(i * (p.TWO_PI / num_sensors));
+	        let x = (innerWidth/10) * scale * p.sin(i * (p.TWO_PI / num_sensors));
+	        let y = (innerHeight/10) * scale * p.cos(i * (p.TWO_PI / num_sensors));
 
 	        p.strokeWeight(2 * scale);
 
