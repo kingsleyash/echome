@@ -358,138 +358,156 @@ let s = function(p) {
       p.text('echome web', innerWidth/2, 50);
   }
 
-  function drawCircle(){
-      p.fill(0,0,0);
-      p.strokeWeight(10);
-      if(context.state !== "running"){
+	function getCircleScale() {
+    return Math.min(1, innerHeight / 800, innerWidth / 1000);
+	}
+
+	function drawCircle() {
+    const scale = getCircleScale();
+
+    p.push();
+
+    p.translate(innerWidth / 2, innerHeight / 2 - 50);
+
+    p.fill(0, 0, 0);
+
+    if (context.state !== "running") {
         p.stroke(200, 0, 0);
-      } else {
+    } else {
         p.stroke(0, 200, 0);
-      }
-      p.push();
-      p.translate((innerWidth/2), -50+innerHeight/2);
-      p.circle(0, 0, innerHeight/6);
-
-      p.textSize(20);
-      p.fill(0, 102, 153);
-      p.strokeWeight(0);
-      p.textAlign(p.CENTER, p.CENTER);
-      p.text('audio', 0, -20);
-      if(context.state !== "running"){
-        p.text('off', 0, 20);
-      } else {
-        p.text('on', 0, 20);
-      }
-	  //p.pop();
-  }
-
-function drawSensors(){
-
-    for(let i = 0; i < num_sensors; i++){
-
-        let x = 200 * p.sin(i * (p.TWO_PI / num_sensors));
-        let y = 200 * p.cos(i * (p.TWO_PI / num_sensors));
-
-        p.push();
-        p.translate(x, -y);
-
-        // -------------------------
-        // Sensor circle
-        // -------------------------
-
-		p.fill(0,0,0);
-
-        if(myBLE[i].isConnected()){
-            p.stroke(0, 255, 0);
-        }else{
-            p.stroke(255, 0, 0);
-        }
-
-        p.strokeWeight(2);
-        p.circle(0, 0, 100);
-
-
-        // -------------------------
-        // Sensor number
-        // -------------------------
-
-        p.noStroke();
-        p.fill(0, 102, 153);
-        p.textSize(30);
-        p.textAlign(p.CENTER, p.CENTER);
-        p.text(sensor_nums[i], 0, 0);
-
-
-        // -------------------------
-        // Draw sensor display lines
-        // -------------------------
-
-	drawCircularBar(
-    	sensorData[i].sPitch,
-    	180,
-    	43,
-    	2
-	);
-
-	drawCircularBar(
-	    sensorData[i].sRoll,
-	    360,
-	    40,
-	    2
-	);
-
-	drawCircularBar(
-	    sensorData[i].sYaw,
-	    360,
-	    37,
-	    2
-	);
-
-	drawCircularBar(
-	    sensorData[i].aPitch-64,
-	    127,
-	    43,
-	    2,
-	    true
-	);
-
-	drawCircularBar(
-	    sensorData[i].aRoll-64,
-	    127,
-	    40,
-	    2,
-	    true
-	);
-
-	drawCircularBar(
-	    sensorData[i].aYaw-64,
-	    127,
-	    37,
-	    2,
-	    true
-	);
-
-
-        p.pop();
     }
-	p.pop();
-}
 
-  function drawConnections() {
-    for(i=0; i<num_sensors; i++) {
-      let x = 200*p.sin(i*(p.TWO_PI/num_sensors)); //calculate xPos
-      let y = 200*p.cos(i*(p.TWO_PI/num_sensors)); //calculate yPos
-      p.strokeWeight(2);
-      if((i<num_sensors)&&myBLE[i].isConnected()&&(context.state == "running")){
-        p.stroke(p.color(0, 255, 0));
-        p.line((innerWidth/2)+x, (innerHeight/2)-y-50, innerWidth/2, (innerHeight/2)-50);
-        }else{
-        p.stroke(p.color(255, 0, 0));
-        p.line((innerWidth/2)+x, (innerHeight/2)-y-50, innerWidth/2, (innerHeight/2)-50);
-      }
+    p.strokeWeight(10 * scale);
+    p.circle(0, 0, (innerHeight / 6) * scale);
 
+    p.textSize(20 * scale);
+    p.fill(0, 102, 153);
+    p.noStroke();
+    p.textAlign(p.CENTER, p.CENTER);
+
+    p.text('audio', 0, -20 * scale);
+
+    if (context.state !== "running") {
+        p.text('off', 0, 20 * scale);
+    } else {
+        p.text('on', 0, 20 * scale);
     }
-  }
+
+    p.pop();
+	}
+
+	function drawSensors() {
+
+	    const scale = getCircleScale();
+
+	    for (let i = 0; i < num_sensors; i++) {
+
+	        let x = 200 * scale * p.sin(i * (p.TWO_PI / num_sensors));
+	        let y = 200 * scale * p.cos(i * (p.TWO_PI / num_sensors));
+
+	        p.push();
+
+	        p.translate(x, -y);
+
+	        // Sensor circle
+
+	        p.fill(0, 0, 0);
+
+	        if (myBLE[i].isConnected()) {
+	            p.stroke(0, 255, 0);
+	        } else {
+	            p.stroke(255, 0, 0);
+	        }
+
+	        p.strokeWeight(2 * scale);
+	        p.circle(0, 0, 100 * scale);
+
+	        // Sensor number
+
+	        p.noStroke();
+	        p.fill(0, 102, 153);
+	        p.textSize(30 * scale);
+	        p.textAlign(p.CENTER, p.CENTER);
+	        p.text(sensor_nums[i], 0, 0);
+
+	        // Sensor display lines
+
+	        drawCircularBar(
+	            sensorData[i].sPitch,
+	            180,
+	            43 * scale,
+	            2 * scale
+	        );
+
+	        drawCircularBar(
+	            sensorData[i].sRoll,
+	            360,
+	            40 * scale,
+	            2 * scale
+	        );
+
+	        drawCircularBar(
+	            sensorData[i].sYaw,
+	            360,
+	            37 * scale,
+	            2 * scale
+	        );
+
+	        drawCircularBar(
+	            sensorData[i].aPitch - 64,
+	            127,
+	            43 * scale,
+	            2 * scale,
+	            true
+	        );
+
+	        drawCircularBar(
+	            sensorData[i].aRoll - 64,
+	            127,
+	            40 * scale,
+	            2 * scale,
+	            true
+	        );
+
+	        drawCircularBar(
+	            sensorData[i].aYaw - 64,
+	            127,
+	            37 * scale,
+	            2 * scale,
+	            true
+	        );
+
+	        p.pop();
+	    }
+			p.pop();
+	}
+
+
+function drawConnections() {
+
+	    const scale = getCircleScale();
+
+	    for (let i = 0; i < num_sensors; i++) {
+
+	        let x = 200 * scale * p.sin(i * (p.TWO_PI / num_sensors));
+	        let y = 200 * scale * p.cos(i * (p.TWO_PI / num_sensors));
+
+	        p.strokeWeight(2 * scale);
+
+	        if (myBLE[i].isConnected() && context.state == "running") {
+	            p.stroke(0, 255, 0);
+	        } else {
+	            p.stroke(255, 0, 0);
+	        }
+
+	        p.line(
+	            (innerWidth / 2) + x,
+	            (innerHeight / 2) - y - 50,
+	            innerWidth / 2,
+	            (innerHeight / 2) - 50
+	        );
+	    }
+	}
 
 /*function getSensorLayout() {
   const margin = 10;
