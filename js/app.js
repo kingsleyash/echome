@@ -774,7 +774,6 @@ function processFolder(sensor) {
 
             const bufferName = "user" + filesLoaded[sensor];
 
-            console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
 
             processFile(file, bufferName, sensor, file.name);
 
@@ -785,6 +784,8 @@ function processFolder(sensor) {
 
 
 function processFile(file, bufferName, sensor, filename) {
+
+		console.log("Sensor " + sensor + ": " + filename + " -> " + bufferName);
 
     const sound = p.loadSound(file, function(sound) {
         onceLoaded(sound, bufferName, sensor);
@@ -932,7 +933,7 @@ function drawSensorSettings() {
 		p.noStroke();
 		p.fill(0, 102, 153);
 		p.text(
-			MIDI,
+			'MIDI',
 			firstIndicatorX-indicatorSize,
       indicatorY,
 		);
@@ -951,7 +952,7 @@ function drawSensorSettings() {
 		p.noStroke();
 		p.fill(0, 102, 153);
 		p.text(
-			Buffer,
+			'Buffer',
 			firstIndicatorX + (2*indicatorSize) + (2*indicatorGap),
 			indicatorY,
 		);
