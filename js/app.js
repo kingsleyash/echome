@@ -393,7 +393,7 @@ let s = function(p) {
         p.text('on', 0, 20 * scale);
     }
 
-    p.pop();
+    //p.pop();
 	}
 
 	function drawSensors() {
@@ -479,7 +479,7 @@ let s = function(p) {
 
 	        p.pop();
 	    }
-			//p.pop();
+			p.pop();
 	}
 
 
