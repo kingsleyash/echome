@@ -720,7 +720,7 @@ function repositionInputs() {
     const rowGap = 7 * scale;
 
     // Shift controls down by the additional gap
-    const startY = y + 140 * scale;
+    const startY = y + 100 * scale;
 
     // MIDI instrument
     midiSelect[i].position(leftX, startY);
@@ -928,6 +928,15 @@ function drawSensorSettings() {
       x + (boxWidth - totalIndicatorsWidth) / 2;
 
     // MIDI indicator
+		// label
+		p.noStroke();
+		p.fill(0, 102, 153);
+		p.text(
+			MIDI,
+			firstIndicatorX-indicatorSize,
+      indicatorY,
+		);
+
     p.fill(midiOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
     p.rect(
       firstIndicatorX,
@@ -937,6 +946,16 @@ function drawSensorSettings() {
     );
 
     // Buffer indicator
+
+		// label
+		p.noStroke();
+		p.fill(0, 102, 153);
+		p.text(
+			Buffer,
+			firstIndicatorX + (2*indicatorSize) + (2*indicatorGap),
+			indicatorY,
+		);
+
     p.fill(buffOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
     p.rect(
       firstIndicatorX + indicatorSize + indicatorGap,
