@@ -95,15 +95,18 @@ function connectSensor(i) {
 		});
 
 		handlePitches[i]=(function(data){
-      sendToMax(i,"tilt",Number(data));
+			sensorData[i].aPitch = Number(data);
+      sendToMax(i,"tilt",sensorData[i].aPitch);
 			//sendToMax((sensor_nums[i]*5)+" "+Number(data));
 		});
 		handleRolls[i]=(function(data){
-      		sendToMax(i,"roll", Number(data));
+					sensorData[i].aRoll = Number(data);
+      		sendToMax(i,"roll", sensorData[i].aRoll);
 			//sendToMax(((sensor_nums[i]*5)+1)+" "+Number(data));
 		});
 		handleYaws[i]=(function(data){
-      		sendToMax(i,"yaw", Number(data));
+					sensorData[i].aYaw = Number(data);
+      		sendToMax(i,"yaw", sensorData[i].aYaw);
 			//sendToMax(((sensor_nums[i]*5)+2)+" "+Number(data));
 		});
 		handleData[i] = function(data) {
@@ -275,16 +278,19 @@ let s = function(p) {
 	    midiOn[i]=0;
 	    buffOn[i]=0;
 			sensorData[i] = {
-	        accelX: 0,
-	        accelY: 0,
-	        accelZ: 0,
-	        gyroX: 0,
-	        gyroY: 0,
-	        gyroZ: 0,
+	        //accelX: 0,
+	        //accelY: 0,
+	        //accelZ: 0,
+	        //gyroX: 0,
+	        //gyroY: 0,
+	        //gyroZ: 0,
 					sPitch: 0,
 					sRoll: 0,
 					sYaw: 0,
-					buttonA: 0
+					buttonA: 0,
+					aPitch: 0,
+					aRoll: 0,
+					aYaw: 0,
 	    };
     }
 
