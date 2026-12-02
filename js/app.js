@@ -271,7 +271,7 @@ let s = function(p) {
 
 	for (let i=0; i<num_sensors; i++) {
 	    connectSensor(i);
-			sensorNames[i]= 'sensor '+i;
+			sensorNames[i]= 'sensor '+sensor_nums[i];
 	    midiOn[i]=0;
 	    buffOn[i]=0;
 			sensorData[i] = {
