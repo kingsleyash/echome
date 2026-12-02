@@ -24,6 +24,7 @@ let folderButton = [];
 let fileButton = [];
 let filesLoaded = [];
 let userBufferNames = [];
+let sensorNames = [];
 
 let loading = 0;
 let prev_time = 0;
@@ -270,19 +271,20 @@ let s = function(p) {
 
 	for (let i=0; i<num_sensors; i++) {
 	    connectSensor(i);
+			sensorNames[i]= 'sensor '+i;
 	    midiOn[i]=0;
 	    buffOn[i]=0;
-		sensorData[i] = {
+			sensorData[i] = {
 	        accelX: 0,
 	        accelY: 0,
 	        accelZ: 0,
 	        gyroX: 0,
 	        gyroY: 0,
 	        gyroZ: 0,
-			sPitch: 0,
-			sRoll: 0,
-			sYaw: 0,
-			buttonA: 0
+					sPitch: 0,
+					sRoll: 0,
+					sYaw: 0,
+					buttonA: 0
 	    };
     }
 
@@ -767,6 +769,10 @@ function repositionInputs() {
   }
 }
 
+/***************************************/
+//     PROCESS FILES AND FOLDERS        //
+/***************************************/
+
 function processFolder(sensor) {
 
     const files = Array.from(folderInput[sensor].elt.files);
@@ -785,7 +791,6 @@ function processFolder(sensor) {
         }
     });
 }
-
 
 function processFile(file, bufferName, sensor, filename) {
 
@@ -916,7 +921,7 @@ function drawSensorSettings() {
     p.noStroke();
     p.fill(0, 102, 153);
     p.text(
-      'sensor ' + sensor_nums[i],
+      sensorNames[i],
       x + boxWidth / 2,
       y + 20 * scale
     );
