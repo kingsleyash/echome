@@ -687,8 +687,6 @@ function drawInputs() {
   repositionInputs();
 }
 
-
-
 function repositionInputs() {
 
   const { margin, boxWidth, boxHeight, scale } = getSensorLayout();
@@ -703,86 +701,68 @@ function repositionInputs() {
       ? margin
       : innerWidth - boxWidth - margin;
 
-    const y = margin+ row * boxHeight;
+    const y = margin + row * boxHeight;
 
     // Control dimensions
     const padding = 5 * scale;
+
+    // Slightly reduce control width
     const colWidth = (boxWidth - 4 * padding) / 4;
+    const controlWidth = colWidth * 1.8;
+    const controlHeight = 17 * scale;
 
-    const leftX = x + boxWidth * 0.25 - colWidth / 2;
-    const rightX = x + boxWidth * 0.75 - colWidth / 2;
+    // Maintain existing horizontal gap
+    const horizontalGap = 2 * padding;
 
-    const controlHeight = 20 * scale;
+    // Centre the two columns and their gap within the box
+    const totalWidth = controlWidth * 2 + horizontalGap;
+    const leftX = x + (boxWidth - totalWidth) / 2;
+    const rightX = leftX + controlWidth + horizontalGap;
+
+    // Maintain vertical gap
     const rowGap = 5 * scale;
 
-    const startY = y + 130 * scale;
+    // Shift the whole group upwards
+    const startY = y + 115 * scale;
 
+    // MIDI instrument
+    midiSelect[i].position(leftX, startY);
+    midiSelect[i].size(controlWidth, controlHeight);
 
-
-    // MIDI volume
-    midiVol[i].position(
-      leftX,
-      startY + controlHeight + rowGap
-    );
-    midiVol[i].size(3 * colWidth);
-
-		// MIDI instrument
-		midiSelect[i].position(leftX, startY);
-		midiSelect[i].size(colWidth*2, controlHeight);
+    // Buffer selection
+    buffSelect[i].position(rightX, startY);
+    buffSelect[i].size(controlWidth, controlHeight);
 
     // Scale
     scaleSelect[i].position(
       leftX,
-      startY + 2 * (controlHeight + rowGap)
+      startY + controlHeight + rowGap
     );
-    scaleSelect[i].size(colWidth*2, controlHeight);
-
-    // Buffer selection
-    buffSelect[i].position(rightX, startY);
-    buffSelect[i].size(colWidth*2, controlHeight);
+    scaleSelect[i].size(controlWidth, controlHeight);
 
     // File button
     fileButton[i].position(
       rightX,
-      startY + 2 * (controlHeight + rowGap)
+      startY + controlHeight + rowGap
     );
-    fileButton[i].size(colWidth * 2, controlHeight);
+    fileButton[i].size(controlWidth, controlHeight);
 
     // Folder button
     folderButton[i].position(
       rightX,
-      startY + 3 * (controlHeight + rowGap)
+      startY + 2 * (controlHeight + rowGap)
     );
-    folderButton[i].size(colWidth * 2, controlHeight);
+    folderButton[i].size(controlWidth, controlHeight);
+
+    // MIDI volume slider at the bottom
+    midiVol[i].position(
+      leftX,
+      startY + 2 * (controlHeight + rowGap)
+    );
+    midiVol[i].size(controlWidth);
 
   }
 }
-
-/*
-	function processFile(file) {
-		//const objectURL = URL.createObjectURL(file);
-		console.log("Loaded: " + file.name + " " + file.type + " " + file.data);
-		const sound = p.loadSound(file, onceLoaded);
-	}
-
-	function onceLoaded(e){
-				//e.play();
-				const reader = new FileReader();
-				reader.readAsArrayBuffer(e.getBlob());
-				//console.log("LOADING", reader.readyState); // readyState will be 1
-
-				reader.onloadend = () => {
-				  console.log("Data File Loaded", reader.readyState); // readyState will be 2
-					// Decode the received Data as an AudioBuffer
-					const audioBuf = context.decodeAudioData(reader.result, twiceLoaded);
-				};
-	}
-
-	function twiceLoaded(buffer) {
-			console.log("Audio File Loaded"); // readyState will be 2
-						device[current_sensor].setDataBuffer(bufferId, buffer);
-	}
-*/
 
 function processFolder(sensor) {
 
@@ -894,72 +874,10 @@ function updateBufferSelect(sensor) {
     //p.text('master volume', 110, 345);
 
 		p.textAlign(p.LEFT, p.TOP);
-		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-125, (innerHeight-200), 240, 430);
+		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-120, (innerHeight-220), 240, 430);
 
   }
 
-/*
-function drawSensorSettings() {
-
-  const { margin, gap, boxWidth, boxHeight, scale, boxY } =
-    getSensorLayout();
-
-  // Centre the group of boxes when there are fewer than 4 sensors
-  const totalWidth =
-    num_sensors * boxWidth + (num_sensors - 1) * gap;
-  const startX = Math.max(margin, (innerWidth - totalWidth) / 2);
-
-  p.strokeWeight(2);
-  p.textAlign(p.CENTER, p.CENTER);
-  p.textSize(24 * scale);
-
-  for (let i = 0; i < num_sensors; i++) {
-
-    const x = startX + i * (boxWidth + gap);
-
-    // Box outline
-    p.stroke(p.color(0, 102, 153));
-    p.noFill();
-    p.rect(x, boxY, boxWidth, boxHeight);
-
-    // Sensor label
-    p.noStroke();
-    p.fill(0, 102, 153);
-    p.text(
-      'sensor ' + sensor_nums[i],
-      x + boxWidth / 2,
-      boxY + 20 * scale
-    );
-
-    // Indicator dimensions and positions
-    const indicatorSize = Math.min(50 * scale, boxWidth * 0.3);
-    const indicatorY = boxY + 50 * scale;
-    const indicatorGap = 10 * scale;
-    const totalIndicatorsWidth =
-      2 * indicatorSize + indicatorGap;
-    const firstIndicatorX =
-      x + (boxWidth - totalIndicatorsWidth) / 2;
-
-    // MIDI indicator
-    p.fill(midiOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
-    p.rect(
-      firstIndicatorX,
-      indicatorY,
-      indicatorSize,
-      indicatorSize
-    );
-
-    // Buffer indicator
-    p.fill(buffOn[i] ? p.color(0, 202, 53) : p.color(50, 0, 0));
-    p.rect(
-      firstIndicatorX + indicatorSize + indicatorGap,
-      indicatorY,
-      indicatorSize,
-      indicatorSize
-    );
-  }
-}
-*/
 
 function drawSensorSettings() {
 
