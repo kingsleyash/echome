@@ -802,39 +802,57 @@ function processFolder(sensor) {
     const files = Array.from(folderInput[sensor].elt.files);
     files.sort((a, b) => a.name.localeCompare(b.name));
 
+    // Replace existing user files
+    userBufferNames[sensor] = [];
+    filesLoaded[sensor] = 0;
+
+    // Remove existing user buffer options
+    updateBufferSelect(sensor);
+
     files.forEach(file => {
 
         if (file.type.startsWith("audio/")) {
 
-            const bufferName = "user" + filesLoaded[sensor];
+            //const bufferName = "user" + filesLoaded[sensor];
 
+            processFile(file, null, sensor, file.name);
 
-            processFile(file, bufferName, sensor, file.name);
-
-            filesLoaded[sensor]++;
+            //filesLoaded[sensor]++;
         }
     });
 }
 
 function processFile(file, bufferName, sensor, filename) {
 
-		console.log("Sensor " + sensor + ": " + filename + " -> " + bufferName);
+    // Initialise if necessary
+    if (!userBufferNames[sensor]) {
+        userBufferNames[sensor] = [];
+    }
+
+    if (filesLoaded[sensor] === undefined) {
+        filesLoaded[sensor] = 0;
+    }
+
+    // If no buffer name supplied, use the next available one
+    if (!bufferName) {
+        bufferName = "user" + filesLoaded[sensor];
+    }
+
+    console.log("Sensor " + sensor + ": " + filename + " -> " + bufferName);
 
     const sound = p.loadSound(file, function(sound) {
         onceLoaded(sound, bufferName, sensor);
     });
 
-    // Ensure the filename array exists
-    if (!userBufferNames[sensor]) {
-        userBufferNames[sensor] = [];
-    }
-
-    // Add filename to the menu list
+    // Add filename to menu
     if (filename) {
         userBufferNames[sensor].push(filename);
         updateBufferSelect(sensor);
     }
+
+    filesLoaded[sensor]++;
 }
+
 
 function onceLoaded(sound, bufferName, sensor) {
     const reader = new FileReader();
