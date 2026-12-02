@@ -707,7 +707,7 @@ function repositionInputs() {
     const padding = 5 * scale;
     const colWidth = (boxWidth - 4 * padding) / 4;
     const controlWidth = colWidth * 1.8;
-    const controlHeight = 17 * scale;
+    const controlHeight = 20 * scale;
 
     // Horizontal layout
     const horizontalGap = 2 * padding;
@@ -717,10 +717,10 @@ function repositionInputs() {
     const rightX = leftX + controlWidth + horizontalGap;
 
     // Increased vertical gap
-    const rowGap = 10 * scale;
+    const rowGap = 8 * scale;
 
     // Shift controls down by the additional gap
-    const startY = y + 120 * scale;
+    const startY = y + 140 * scale;
 
     // MIDI instrument
     midiSelect[i].position(leftX, startY);
