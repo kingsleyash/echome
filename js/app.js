@@ -21,6 +21,7 @@ let scaleSelect = [];
 let loadFile = [];
 let folderInput = [];
 let folderButton = [];
+let fileButton = [];
 let filesLoaded = [];
 let userBufferNames = [];
 
@@ -663,7 +664,7 @@ function drawInputs() {
 		fileButtonButton[i].mousePressed(() => {
 			loadFile[i].elt.click();
 		});
-		
+
   }
 
    repositionInputs();
@@ -715,6 +716,11 @@ function repositionInputs() {
 			rightX, startY + 3 * (controlHeight + rowGap)
 		);
 		folderButton[i].size(colWidth*2, controlHeight);
+
+		fileButton[i].position(
+			rightX, startY + 2 * (controlHeight + rowGap)
+		);
+		fileButton[i].size(colWidth*2, controlHeight);
 
   }
 }
@@ -836,11 +842,11 @@ function updateBufferSelect(sensor) {
     // make input box
     p.strokeWeight(2);
     p.stroke(p.color(0, 102, 153));
-    p.line(innerWidth-330, 30, innerWidth-30, 30);
-    p.line(innerWidth-330, 280, innerWidth-30, 280);
-    //p.line(innerWidth-330, 700, innerWidth-30, 700);
-    p.line(innerWidth-330, 30, innerWidth-330, 280);
-    p.line(innerWidth-30, 30, innerWidth-30, 280);
+    p.line((innerWidth/2)-150, 30, (innerWidth/2)+150, 30);
+    p.line((innerWidth/2)-150, 280, (innerWidth/2)+150, 280);
+
+    p.line((innerWidth/2)-150, 30, (innerWidth/2)-150, 280);
+    p.line((innerWidth/2)+150, 30, (innerWidth/2)+150, 280);
 
     p.textSize(16);
     p.fill(0, 102, 153);
@@ -848,8 +854,8 @@ function updateBufferSelect(sensor) {
     //p.textAlign(p.LEFT, p.CENTER);
     //p.text('master volume', 110, 345);
 
-	p.textAlign(p.LEFT, p.TOP);
-	p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', innerWidth-300, 50, 240, 430);
+		p.textAlign(p.LEFT, p.TOP);
+		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-150, 50, 240, 430);
 
   }
 
