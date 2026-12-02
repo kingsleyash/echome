@@ -896,11 +896,11 @@ function updateBufferSelect(sensor) {
     // make input box
     p.strokeWeight(2);
     p.stroke(p.color(0, 102, 153));
-    p.line((innerWidth/2)-150, (innerHeight-250), (innerWidth/2)+150, (innerHeight-250));
-    p.line((innerWidth/2)-150, (innerHeight-30), (innerWidth/2)+150, (innerHeight-30));
+    //p.line((innerWidth/2)-150, (innerHeight-250), (innerWidth/2)+150, (innerHeight-250));
+    //p.line((innerWidth/2)-150, (innerHeight-30), (innerWidth/2)+150, (innerHeight-30));
 
-    p.line((innerWidth/2)-150, (innerHeight-250), (innerWidth/2)-150, (innerHeight-30));
-    p.line((innerWidth/2)+150, (innerHeight-250), (innerWidth/2)+150, (innerHeight-30));
+    //p.line((innerWidth/2)-150, (innerHeight-250), (innerWidth/2)-150, (innerHeight-30));
+    //p.line((innerWidth/2)+150, (innerHeight-250), (innerWidth/2)+150, (innerHeight-30));
 
     p.textSize(15);
     p.fill(0, 102, 153);
