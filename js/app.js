@@ -288,9 +288,9 @@ let s = function(p) {
 					sRoll: 0,
 					sYaw: 0,
 					buttonA: 0,
-					aPitch: 0,
-					aRoll: 0,
-					aYaw: 0,
+					aPitch: 64,
+					aRoll: 64,
+					aYaw: 64,
 	    };
     }
 
