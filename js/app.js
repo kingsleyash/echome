@@ -720,7 +720,7 @@ function repositionInputs() {
     const rowGap = 7 * scale;
 
     // Shift controls down by the additional gap
-    const startY = y + 110 * scale;
+    const startY = y + 120 * scale;
 
     // MIDI instrument
     midiSelect[i].position(leftX, startY);
@@ -765,9 +765,7 @@ function processFolder(sensor) {
 
     const files = Array.from(folderInput[sensor].elt.files);
     files.sort((a, b) => a.name.localeCompare(b.name));
-
-    filesLoaded[sensor] = 0;
-
+      
     files.forEach(file => {
 
         if (file.type.startsWith("audio/")) {
@@ -969,7 +967,7 @@ function drawSensorSettings() {
 		  firstIndicatorX + (2 * indicatorSize) + (3 * indicatorGap) + (indicatorSize / 2),
 		  indicatorY + (indicatorSize / 2)
 		);
-		
+
   }
 }
 
