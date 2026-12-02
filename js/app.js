@@ -891,7 +891,7 @@ function updateBufferSelect(sensor) {
     //p.text('master volume', 110, 345);
 
 		p.textAlign(p.LEFT, p.TOP);
-		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-125, (innerHeight-200), 240, 430);
+		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-120, (innerHeight-210), 240, 430);
 
   }
 
@@ -1025,8 +1025,7 @@ function drawSensorSettings() {
   }
 }
 
-
-  function getInputs(){
+function getInputs(){
     // Use the slider as a grayscale value.
       //let g = slider.value();
       //if(g!=0) sendToMax("volume",Number(g));
@@ -1094,107 +1093,113 @@ function drawCircularBar(value, maxValue, radius, thickness, bottom = false){
 	}
 }
 
-  p.mousePressed = function() {
+p.mousePressed = function() {
 
-		if (loading==num_sensors) {   // No mouse press until all devices loaded
+  if (loading == num_sensors) {
 
-	    for(i=0; i<num_sensors; i++) {
-	      let x = 200*p.sin(i*(p.TWO_PI/num_sensors)); //calculate xPos
-	      let y = 200*p.cos(i*(p.TWO_PI/num_sensors)); //calculate yPos
-	      //console.log('mouse clicked at x:'+p.mouseX+' y:'+p.mouseY);
-	      if(p.mouseX>(((innerWidth/2)+x)-50) && p.mouseX<(((innerWidth/2)+x)+50) && p.mouseY>(((innerHeight/2)-y)-50) && p.mouseY<(((innerHeight/2)-y)+50)) {
-	        //console.log('mouse clicked in circle '+ i);
-	        if(current_sensor) {
-	          midiSelect[current_sensor].hide();   //hide the previous sensor selectors
-	          buffSelect[current_sensor].hide();
-	          midiVol[current_sensor].hide();
-	          buffVol[current_sensor].hide();
-			  scaleSelect[current_sensor].hide();
-			  loadFile[current_sensor].hide();
-	        }
-	        current_sensor=i;
-	        console.log("Sensor selected: "+sensor_nums[i]);
-	        //console.log(midiSelect[current_sensor].selected());
-	        connectAndStartNotify(i);
+    // Keep original circular sensor selection unchanged
+    for (let i = 0; i < num_sensors; i++) {
+      let x = 200 * p.sin(i * (p.TWO_PI / num_sensors));
+      let y = 200 * p.cos(i * (p.TWO_PI / num_sensors));
 
-	        midiSelect[current_sensor].show();
-	        midiSelect[current_sensor].value(midiSelect[current_sensor].value());
-	        buffSelect[current_sensor].show();
-	        buffSelect[current_sensor].value(buffSelect[current_sensor].value());
-	        midiVol[current_sensor].show();
-	        buffVol[current_sensor].show();
-					scaleSelect[current_sensor].show();
-					scaleSelect[current_sensor].value(scaleSelect[current_sensor].value());
-					loadFile[current_sensor].show();
-	      };
-	    }
+      if (
+        p.mouseX > (((innerWidth / 2) + x) - 50) &&
+        p.mouseX < (((innerWidth / 2) + x) + 50) &&
+        p.mouseY > (((innerHeight / 2) - y) - 50) &&
+        p.mouseY < (((innerHeight / 2) - y) + 50)
+      ) {
 
-	    if(p.mouseX>((innerWidth/2)-innerHeight/12) && p.mouseX<((innerWidth/2)+innerHeight/12) && p.mouseY>((innerHeight/2)-innerHeight/12) && p.mouseY<((innerHeight/2)+innerHeight/12)) {
-	      console.log("Starting Audio");
-	      startAudio();
-		  //slider.show();
-		  //sendToMax("volume",1.0);
-      	  setVolume(1.0);
-	    };
+        if (current_sensor !== null && current_sensor !== undefined) {
+          midiSelect[current_sensor].hide();
+          buffSelect[current_sensor].hide();
+          midiVol[current_sensor].hide();
+          buffVol[current_sensor].hide();
+          scaleSelect[current_sensor].hide();
+          loadFile[current_sensor].hide();
+        }
 
-		  const { margin, gap, boxWidth, scale, boxY } = getSensorLayout();
+        current_sensor = i;
+        console.log("Sensor selected: " + sensor_nums[i]);
 
-		  // Centre the group of sensor boxes
-		  const totalWidth =
-		    num_sensors * boxWidth + (num_sensors - 1) * gap;
-		  const startX = Math.max(margin, (innerWidth - totalWidth) / 2);
+        connectAndStartNotify(i);
 
-		  for (let i = 0; i < num_sensors; i++) {
-		    const x = startX + i * (boxWidth + gap);
+        midiSelect[current_sensor].show();
+        midiSelect[current_sensor].value(midiSelect[current_sensor].value());
+        buffSelect[current_sensor].show();
+        buffSelect[current_sensor].value(buffSelect[current_sensor].value());
+        midiVol[current_sensor].show();
+        buffVol[current_sensor].show();
+        scaleSelect[current_sensor].show();
+        scaleSelect[current_sensor].value(scaleSelect[current_sensor].value());
+        loadFile[current_sensor].show();
+      }
+    }
 
+    // Keep original central audio start control unchanged
+    if (
+      p.mouseX > ((innerWidth / 2) - innerHeight / 12) &&
+      p.mouseX < ((innerWidth / 2) + innerHeight / 12) &&
+      p.mouseY > ((innerHeight / 2) - innerHeight / 12) &&
+      p.mouseY < ((innerHeight / 2) + innerHeight / 12)
+    ) {
+      console.log("Starting Audio");
+      startAudio();
+      setVolume(1.0);
+    }
 
+    // Updated MIDI and buffer indicator hit detection
+    const { margin, boxWidth, boxHeight, scale } = getSensorLayout();
 
+    for (let i = 0; i < num_sensors; i++) {
 
+      const column = Math.floor(i / 4);
+      const row = i % 4;
 
-		  const indicatorSize = Math.min(50 * scale, boxWidth * 0.3);
-		  const indicatorY = boxY + 50 * scale;
-		  const indicatorGap = 10 * scale;
-		  const totalIndicatorsWidth = 2 * indicatorSize + indicatorGap;
-		  const firstIndicatorX = x + (boxWidth - totalIndicatorsWidth) / 2;
+      const x = column === 0
+        ? margin
+        : innerWidth - boxWidth - margin;
 
-		  // MIDI indicator: left square
-		  if (
-		    p.mouseX >= firstIndicatorX &&
-		    p.mouseX <= firstIndicatorX + indicatorSize &&
-		    p.mouseY >= indicatorY &&
-		    p.mouseY <= indicatorY + indicatorSize
-		  ) {
-		    midiOn[i] = midiOn[i] ? 0 : 1;
+      const y = margin + row * boxHeight;
 
-		    console.log(
-		      'midi ' + (midiOn[i] ? 'on ' : 'off ') + sensor_nums[i]
-		    );
+      const indicatorSize = Math.min(50 * scale, boxWidth * 0.3);
+      const indicatorY = y + 50 * scale;
+      const indicatorGap = 10 * scale;
 
-		    sendToMax(i, "midi_on", midiOn[i]);
-		    break;
-		  }
+      const totalIndicatorsWidth = 2 * indicatorSize + indicatorGap;
+      const firstIndicatorX = x + (boxWidth - totalIndicatorsWidth) / 2;
 
-	  // Buffer indicator: right square
-	  const buffX = firstIndicatorX + indicatorSize + indicatorGap;
+      // MIDI indicator: left square
+      if (
+        p.mouseX >= firstIndicatorX &&
+        p.mouseX <= firstIndicatorX + indicatorSize &&
+        p.mouseY >= indicatorY &&
+        p.mouseY <= indicatorY + indicatorSize
+      ) {
+        midiOn[i] = midiOn[i] ? 0 : 1;
 
-	  if (
-	    p.mouseX >= buffX &&
-	    p.mouseX <= buffX + indicatorSize &&
-	    p.mouseY >= indicatorY &&
-	    p.mouseY <= indicatorY + indicatorSize
-	  ) {
-	    buffOn[i] = buffOn[i] ? 0 : 1;
+        console.log('midi ' + (midiOn[i] ? 'on ' : 'off ') + sensor_nums[i]);
 
-	    console.log(
-	      'buff ' + (buffOn[i] ? 'on ' : 'off ') + sensor_nums[i]
-	    );
+        sendToMax(i, "midi_on", midiOn[i]);
+        break;
+      }
 
-	    sendToMax(i, "buff_on", buffOn[i]);
-	    break;
-	  }
-	}
+      // Buffer indicator: right square
+      const buffX = firstIndicatorX + indicatorSize + indicatorGap;
 
-		}
+      if (
+        p.mouseX >= buffX &&
+        p.mouseX <= buffX + indicatorSize &&
+        p.mouseY >= indicatorY &&
+        p.mouseY <= indicatorY + indicatorSize
+      ) {
+        buffOn[i] = buffOn[i] ? 0 : 1;
+
+        console.log('buff ' + (buffOn[i] ? 'on ' : 'off ') + sensor_nums[i]);
+
+        sendToMax(i, "buff_on", buffOn[i]);
+        break;
+      }
+    }
   }
 };
 
