@@ -648,7 +648,7 @@ function drawInputs() {
 
     folderInput[i].hide();
 
-    folderButton[i] = p.createButton("Choose Folder");
+    folderButton[i] = p.createButton("Add Folder");
     folderButton[i].position(
       rightX,
       startY + 3 * (controlHeight + rowGap)
@@ -675,7 +675,7 @@ function drawInputs() {
 
     loadFile[i].hide();
 
-    fileButton[i] = p.createButton("Choose File");
+    fileButton[i] = p.createButton("Add File");
     fileButton[i].position(
       rightX,
       startY + 2 * (controlHeight + rowGap)
@@ -1060,15 +1060,6 @@ p.mousePressed = function() {
         p.mouseY > (((innerHeight / 2) - y) - 50) &&
         p.mouseY < (((innerHeight / 2) - y) + 50)
       ) {
-
-        if (current_sensor !== null && current_sensor !== undefined) {
-          midiSelect[current_sensor].hide();
-          buffSelect[current_sensor].hide();
-          midiVol[current_sensor].hide();
-          buffVol[current_sensor].hide();
-          scaleSelect[current_sensor].hide();
-          loadFile[current_sensor].hide();
-        }
 
         current_sensor = i;
         console.log("Sensor selected: " + sensor_nums[i]);
