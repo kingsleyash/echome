@@ -345,8 +345,8 @@ let s = function(p) {
       p.textSize(48);
       p.fill(0, 102, 153);
       p.strokeWeight(0);
-      p.textAlign(p.LEFT, p.CENTER);
-      p.text('echome web', 30, 50);
+      p.textAlign(p.CENTER, p.CENTER);
+      p.text('echome web', innerWidth/2, 50);
   }
 
   function drawCircle(){
@@ -650,6 +650,20 @@ function drawInputs() {
       startY + 2 * (controlHeight + rowGap)
     );
     loadFile[i].hide();
+
+		// Create a visible button
+		fileButton[i] = p.createButton("Choose File");
+		fileButton[i].position(
+			rightX,
+			startY + 2 * (controlHeight + rowGap)
+		);
+		fileButton[i].size(colWidth*2, controlHeight);
+
+		// Button opens the folder selector
+		fileButtonButton[i].mousePressed(() => {
+			loadFile[i].elt.click();
+		});
+		
   }
 
    repositionInputs();
