@@ -766,7 +766,6 @@ function processFolder(sensor) {
     const files = Array.from(folderInput[sensor].elt.files);
     files.sort((a, b) => a.name.localeCompare(b.name));
 
-    userBufferNames[sensor] = [];
     filesLoaded[sensor] = 0;
 
     files.forEach(file => {
@@ -790,6 +789,11 @@ function processFile(file, bufferName, sensor, filename) {
     const sound = p.loadSound(file, function(sound) {
         onceLoaded(sound, bufferName, sensor);
     });
+
+    // Ensure the filename array exists
+    if (!userBufferNames[sensor]) {
+        userBufferNames[sensor] = [];
+    }
 
     // Add filename to the menu list
     if (filename) {
@@ -1046,7 +1050,7 @@ p.mousePressed = function() {
         buffSelect[current_sensor].show();
         buffSelect[current_sensor].value(buffSelect[current_sensor].value());
         midiVol[current_sensor].show();
-        buffVol[current_sensor].show();
+        //buffVol[current_sensor].show();
         scaleSelect[current_sensor].show();
         scaleSelect[current_sensor].value(scaleSelect[current_sensor].value());
         loadFile[current_sensor].show();
