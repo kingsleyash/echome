@@ -661,7 +661,7 @@ function drawInputs() {
 		fileButton[i].size(colWidth*2, controlHeight);
 
 		// Button opens the folder selector
-		fileButtonButton[i].mousePressed(() => {
+		fileButton[i].mousePressed(() => {
 			loadFile[i].elt.click();
 		});
 
