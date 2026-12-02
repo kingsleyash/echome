@@ -516,7 +516,7 @@ function drawSensors(){
 
 function getSensorLayout() {
 
-  const margin = 10;
+  const margin = 50;
   const gap = 8;
 
   const boxHeight = innerHeight / 4;
@@ -534,34 +534,39 @@ function getSensorLayout() {
 }
 
 function drawInputs() {
-  const { margin, gap, boxWidth, scale, boxY } = getSensorLayout();
 
-  // Centre the group of sensor boxes
-  const totalWidth =
-    num_sensors * boxWidth + (num_sensors - 1) * gap;
-  const startX = Math.max(margin, (innerWidth - totalWidth) / 2);
+  const { margin, boxWidth, boxHeight, scale } = getSensorLayout();
 
   for (let i = 0; i < num_sensors; i++) {
-    const x = startX + i * (boxWidth + gap);
 
+    // Determine sensor position
+    const column = Math.floor(i / 4);
+    const row = i % 4;
 
-    // Two columns, matching the indicator boxes
-  	const padding = 5 * scale;
-  	const colWidth = (boxWidth - 4 * padding) / 4;
+    const x = column === 0
+      ? margin
+      : innerWidth - boxWidth - margin;
 
-		const leftX = x + boxWidth * 0.25 - colWidth / 2;
-		const rightX = x + boxWidth * 0.75 - colWidth / 2;
+    const y = row * boxHeight;
+
+    // Control dimensions
+    const padding = 5 * scale;
+    const colWidth = (boxWidth - 4 * padding) / 4;
+
+    const leftX = x + boxWidth * 0.25 - colWidth / 2;
+    const rightX = x + boxWidth * 0.75 - colWidth / 2;
 
     const controlHeight = 20 * scale;
     const rowGap = 5 * scale;
 
     // Controls start below the indicators
-    const startY = boxY + 130 * scale;
+    const startY = y + 130 * scale;
 
-    // MIDI instrument: left column
+    // MIDI instrument
     midiSelect[i] = p.createSelect();
     midiSelect[i].position(leftX, startY);
     midiSelect[i].size(colWidth, controlHeight);
+
     midiSelect[i].option('Harp', 0);
     midiSelect[i].option('Piano', 1);
     midiSelect[i].option('Celesta', 2);
@@ -570,41 +575,45 @@ function drawInputs() {
     midiSelect[i].option('Accordion', 5);
     midiSelect[i].option('Guitar', 6);
     midiSelect[i].option('Percussion', 7);
+
     midiSelect[i].changed(() => {
       current_sensor = i;
       midiChanged();
     });
+
     midiSelect[i].hide();
 
-    // MIDI volume: left column
+    // MIDI volume
     midiVol[i] = p.createSlider(0, 1, 1, 0.01);
     midiVol[i].position(leftX, startY + controlHeight + rowGap);
-    midiVol[i].size(3*colWidth);
+    midiVol[i].size(3 * colWidth);
     midiVol[i].hide();
 
-    // Scale: left column
+    // Scale
     scaleSelect[i] = p.createSelect();
     scaleSelect[i].position(
       leftX,
       startY + 2 * (controlHeight + rowGap)
     );
     scaleSelect[i].size(colWidth, controlHeight);
+
     scaleSelect[i].option('Major', 0);
     scaleSelect[i].option('Minor', 1);
     scaleSelect[i].option('Iwato', 2);
     scaleSelect[i].option('Pentatonic', 3);
     scaleSelect[i].option('Niavent', 4);
     scaleSelect[i].option('Blues', 5);
+
     scaleSelect[i].changed(() => {
       current_sensor = i;
       scaleChanged();
     });
-    scaleSelect[i].hide();
 
-    // Buffer selection: right column
+    // Buffer selection
     buffSelect[i] = p.createSelect();
     buffSelect[i].position(rightX, startY);
     buffSelect[i].size(colWidth, controlHeight);
+
     buffSelect[i].option('Garden', 0);
     buffSelect[i].option('Birds', 1);
     buffSelect[i].option('Meanwood', 2);
@@ -612,60 +621,76 @@ function drawInputs() {
     buffSelect[i].option('Feedbackclick', 4);
     buffSelect[i].option('Hardwet', 5);
     buffSelect[i].option('Intiband', 6);
-    //buffSelect[i].option('User0', 7);
-		//buffSelect[i].option('User1', 8);
-		//buffSelect[i].option('User2', 9);
-		//buffSelect[i].option('User3', 10);
-		//buffSelect[i].option('User4', 11);
+
     buffSelect[i].changed(() => {
       current_sensor = i;
       buffChanged();
     });
+
     buffSelect[i].hide();
 
-    // Buffer volume: right column
-    //buffVol[i] = p.createSlider(0, 1, 1, 0.01);
-    //buffVol[i].position(rightX, startY + controlHeight + rowGap);
-    //buffVol[i].size(colWidth);
-    //buffVol[i].hide();
+    // Folder selection input
+    folderInput[i] = p.createFileInput(function() {}, true);
 
-    // File upload: right column
-    //loadFile[i] = p.createFileInput(processFile);
+    folderInput[i].elt.setAttribute("webkitdirectory", "");
+    folderInput[i].elt.setAttribute("directory", "");
 
-		// Create folder selection input
-		folderInput[i] = p.createFileInput(function() {}, true);
+    folderInput[i].elt.addEventListener("change", function() {
+      processFolder(i);
+    });
 
-		folderInput[i].elt.setAttribute("webkitdirectory", "");
-		folderInput[i].elt.setAttribute("directory", "");
+    folderInput[i].hide();
 
-		folderInput[i].elt.addEventListener("change", function() {
-    	processFolder(i);
-		});
-
-		folderInput[i].position(
+    folderButton[i] = p.createButton("Choose Folder");
+    folderButton[i].position(
       rightX,
       startY + 3 * (controlHeight + rowGap)
     );
-    folderInput[i].hide();
+    folderButton[i].size(colWidth * 2, controlHeight);
 
-		// Create a visible button
-		folderButton[i] = p.createButton("Choose Folder");
-		folderButton[i].position(
-			rightX,
-			startY + 3 * (controlHeight + rowGap)
-		);
-		folderButton[i].size(colWidth*2, controlHeight);
+    folderButton[i].mousePressed(() => {
+      folderInput[i].elt.click();
+    });
 
-		// Button opens the folder selector
-		folderButton[i].mousePressed(() => {
-    	folderInput[i].elt.click();
-		});
+    // Individual file selection
+    loadFile[i] = p.createFileInput(function(file) {
+
+      const bufferName = "user" + filesLoaded[i];
+
+      processFile(file, bufferName, i, file.name);
+
+      filesLoaded[i]++;
+
+    });
+
+    loadFile[i].hide();
+
+    fileButton[i] = p.createButton("Choose File");
+    fileButton[i].position(
+      rightX,
+      startY + 2 * (controlHeight + rowGap)
+    );
+    fileButton[i].size(colWidth * 2, controlHeight);
+
+    fileButton[i].mousePressed(() => {
+      loadFile[i].elt.click();
+    });
+
+  }
+
+  repositionInputs();
+}
 
 
 		//Create file selection input
 		loadFile[i] = p.createFileInput(function(file) {
-    		processFile(file, "user0", i);
+			  const bufferName = "user" + filesLoaded[i];
+    		//processFile(file, bufferName, i);
+				processFile(file, bufferName, sensor, file.name);
 		});
+
+
+
     loadFile[i].position(
       rightX,
       startY + 2 * (controlHeight + rowGap)
@@ -691,16 +716,22 @@ function drawInputs() {
 }
 
 function repositionInputs() {
-  const { margin, gap, boxWidth, scale, boxY } = getSensorLayout();
 
-  // Match the centring used by drawSensorSettings()
-  const totalWidth =
-    num_sensors * boxWidth + (num_sensors - 1) * gap;
-  const startX = Math.max(margin, (innerWidth - totalWidth) / 2);
+  const { margin, boxWidth, boxHeight, scale } = getSensorLayout();
 
   for (let i = 0; i < num_sensors; i++) {
-    const x = startX + i * (boxWidth + gap);
 
+    // Determine sensor position
+    const column = Math.floor(i / 4);
+    const row = i % 4;
+
+    const x = column === 0
+      ? margin
+      : innerWidth - boxWidth - margin;
+
+    const y = row * boxHeight;
+
+    // Control dimensions
     const padding = 5 * scale;
     const colWidth = (boxWidth - 4 * padding) / 4;
 
@@ -709,38 +740,44 @@ function repositionInputs() {
 
     const controlHeight = 20 * scale;
     const rowGap = 5 * scale;
-    const startY = boxY + 130 * scale;
 
+    const startY = y + 130 * scale;
+
+    // MIDI instrument
     midiSelect[i].position(leftX, startY);
     midiSelect[i].size(colWidth, controlHeight);
 
-    midiVol[i].position(leftX, startY + controlHeight + rowGap);
-    midiVol[i].size(3*colWidth);
+    // MIDI volume
+    midiVol[i].position(
+      leftX,
+      startY + controlHeight + rowGap
+    );
+    midiVol[i].size(3 * colWidth);
 
+    // Scale
     scaleSelect[i].position(
-      leftX, startY + 2 * (controlHeight + rowGap)
+      leftX,
+      startY + 2 * (controlHeight + rowGap)
     );
     scaleSelect[i].size(colWidth, controlHeight);
 
+    // Buffer selection
     buffSelect[i].position(rightX, startY);
     buffSelect[i].size(colWidth, controlHeight);
 
-    //buffVol[i].position(rightX, startY + controlHeight + rowGap);
-    //buffVol[i].size(colWidth);
-
-    loadFile[i].position(
-      rightX, startY + 2 * (controlHeight + rowGap)
+    // File button
+    fileButton[i].position(
+      rightX,
+      startY + 2 * (controlHeight + rowGap)
     );
+    fileButton[i].size(colWidth * 2, controlHeight);
 
-		folderButton[i].position(
-			rightX, startY + 3 * (controlHeight + rowGap)
-		);
-		folderButton[i].size(colWidth*2, controlHeight);
-
-		fileButton[i].position(
-			rightX, startY + 2 * (controlHeight + rowGap)
-		);
-		fileButton[i].size(colWidth*2, controlHeight);
+    // Folder button
+    folderButton[i].position(
+      rightX,
+      startY + 3 * (controlHeight + rowGap)
+    );
+    folderButton[i].size(colWidth * 2, controlHeight);
 
   }
 }
@@ -772,34 +809,40 @@ function repositionInputs() {
 */
 
 function processFolder(sensor) {
+
     const files = Array.from(folderInput[sensor].elt.files);
     files.sort((a, b) => a.name.localeCompare(b.name));
 
     userBufferNames[sensor] = [];
-
-    filesLoaded[sensor]=0;
+    filesLoaded[sensor] = 0;
 
     files.forEach(file => {
+
         if (file.type.startsWith("audio/")) {
+
             const bufferName = "user" + filesLoaded[sensor];
-						console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
 
-            // Store filename for the select menu
-            userBufferNames[sensor].push(file.name);
+            console.log("Sensor " + sensor + ": " + file.name + " -> " + bufferName);
 
-            processFile(file, bufferName, sensor);
+            processFile(file, bufferName, sensor, file.name);
+
             filesLoaded[sensor]++;
         }
     });
-
-    updateBufferSelect(sensor);
 }
 
 
-function processFile(file, bufferName, sensor) {
+function processFile(file, bufferName, sensor, filename) {
+
     const sound = p.loadSound(file, function(sound) {
         onceLoaded(sound, bufferName, sensor);
     });
+
+    // Add filename to the menu list
+    if (filename) {
+        userBufferNames[sensor].push(filename);
+        updateBufferSelect(sensor);
+    }
 }
 
 function onceLoaded(sound, bufferName, sensor) {
@@ -862,20 +905,20 @@ function updateBufferSelect(sensor) {
     // make input box
     p.strokeWeight(2);
     p.stroke(p.color(0, 102, 153));
-    p.line((innerWidth/2)-150, 30, (innerWidth/2)+150, 30);
-    p.line((innerWidth/2)-150, 280, (innerWidth/2)+150, 280);
+    p.line((innerWidth/2)-150, (innerHeight-280), (innerWidth/2)+150, (innerHeight-280));
+    p.line((innerWidth/2)-150, (innerHeight-30), (innerWidth/2)+150, (innerHeight-30));
 
-    p.line((innerWidth/2)-150, 30, (innerWidth/2)-150, 280);
-    p.line((innerWidth/2)+150, 30, (innerWidth/2)+150, 280);
+    p.line((innerWidth/2)-150, (innerHeight-280), (innerWidth/2)-150, (innerHeight-30));
+    p.line((innerWidth/2)+150, (innerHeight-280), (innerWidth/2)+150, (innerHeight-30));
 
-    p.textSize(16);
+    p.textSize(15);
     p.fill(0, 102, 153);
     p.strokeWeight(0);
     //p.textAlign(p.LEFT, p.CENTER);
     //p.text('master volume', 110, 345);
 
 		p.textAlign(p.LEFT, p.TOP);
-		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-150, 50, 240, 430);
+		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-130, (innerHeight-200), 240, 430);
 
   }
 
