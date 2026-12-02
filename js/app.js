@@ -558,7 +558,7 @@ function drawInputs() {
     // MIDI volume: left column
     midiVol[i] = p.createSlider(0, 1, 1, 0.01);
     midiVol[i].position(leftX, startY + controlHeight + rowGap);
-    midiVol[i].size(colWidth);
+    midiVol[i].size(3*colWidth);
     midiVol[i].hide();
 
     // Scale: left column
@@ -603,10 +603,10 @@ function drawInputs() {
     buffSelect[i].hide();
 
     // Buffer volume: right column
-    buffVol[i] = p.createSlider(0, 1, 1, 0.01);
-    buffVol[i].position(rightX, startY + controlHeight + rowGap);
-    buffVol[i].size(colWidth);
-    buffVol[i].hide();
+    //buffVol[i] = p.createSlider(0, 1, 1, 0.01);
+    //buffVol[i].position(rightX, startY + controlHeight + rowGap);
+    //buffVol[i].size(colWidth);
+    //buffVol[i].hide();
 
     // File upload: right column
     //loadFile[i] = p.createFileInput(processFile);
@@ -640,6 +640,8 @@ function drawInputs() {
     	folderInput[i].elt.click();
 		});
 
+
+		//Create file selection input
 		loadFile[i] = p.createFileInput(function(file) {
     		processFile(file, "user0", i);
 		});
@@ -902,9 +904,10 @@ function drawSensorSettings() {
       if(current_sensor!=null) {
         g = midiVol[current_sensor].value();
         sendToMax(current_sensor, "midi_vol", g);
-
-        g = buffVol[current_sensor].value();
         sendToMax(current_sensor, "buff_vol", g);
+
+				//g = buffVol[current_sensor].value();
+        //sendToMax(current_sensor, "buff_vol", g);
       }
 
   }
