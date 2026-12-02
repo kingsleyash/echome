@@ -447,7 +447,7 @@ function drawSensors(){
 
 	drawCircularBar(
 	    sensorData[i].aPitch,
-	    180,
+	    127,
 	    43,
 	    2,
 	    true
@@ -455,7 +455,7 @@ function drawSensors(){
 
 	drawCircularBar(
 	    sensorData[i].aRoll,
-	    360,
+	    127,
 	    40,
 	    2,
 	    true
@@ -463,7 +463,7 @@ function drawSensors(){
 
 	drawCircularBar(
 	    sensorData[i].aYaw,
-	    360,
+	    127,
 	    37,
 	    2,
 	    true
