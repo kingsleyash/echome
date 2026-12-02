@@ -657,6 +657,8 @@ function drawInputs() {
       folderInput[i].elt.click();
     });
 
+		filesLoaded[i]=0;
+
     // Individual file selection
     loadFile[i] = p.createFileInput(function(file) {
 
