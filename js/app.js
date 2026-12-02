@@ -519,8 +519,8 @@ function getSensorLayout() {
   const margin = 50;
   const gap = 8;
 
-  const boxHeight = innerHeight / 4;
-  const boxWidth = innerWidth * 0.15;
+  const boxHeight = (innerHeight - 2 * margin) / 4;
+  const boxWidth = innerWidth / 4;
 
   const scale = Math.min(1, boxWidth / 200, boxHeight / 200);
 
@@ -532,6 +532,11 @@ function getSensorLayout() {
     scale
   };
 }
+
+
+/***************************************/
+//     DRAW INPUT CONTROLS             //
+/***************************************/
 
 function drawInputs() {
 
@@ -547,7 +552,7 @@ function drawInputs() {
       ? margin
       : innerWidth - boxWidth - margin;
 
-    const y = row * boxHeight;
+    const y = margin+ row * boxHeight;
 
     // Control dimensions
     const padding = 5 * scale;
@@ -697,7 +702,7 @@ function repositionInputs() {
       ? margin
       : innerWidth - boxWidth - margin;
 
-    const y = row * boxHeight;
+    const y = margin+ row * boxHeight;
 
     // Control dimensions
     const padding = 5 * scale;
@@ -873,11 +878,11 @@ function updateBufferSelect(sensor) {
     // make input box
     p.strokeWeight(2);
     p.stroke(p.color(0, 102, 153));
-    p.line((innerWidth/2)-150, (innerHeight-280), (innerWidth/2)+150, (innerHeight-280));
+    p.line((innerWidth/2)-150, (innerHeight-250), (innerWidth/2)+150, (innerHeight-250));
     p.line((innerWidth/2)-150, (innerHeight-30), (innerWidth/2)+150, (innerHeight-30));
 
-    p.line((innerWidth/2)-150, (innerHeight-280), (innerWidth/2)-150, (innerHeight-30));
-    p.line((innerWidth/2)+150, (innerHeight-280), (innerWidth/2)+150, (innerHeight-30));
+    p.line((innerWidth/2)-150, (innerHeight-250), (innerWidth/2)-150, (innerHeight-30));
+    p.line((innerWidth/2)+150, (innerHeight-250), (innerWidth/2)+150, (innerHeight-30));
 
     p.textSize(15);
     p.fill(0, 102, 153);
@@ -886,7 +891,7 @@ function updateBufferSelect(sensor) {
     //p.text('master volume', 110, 345);
 
 		p.textAlign(p.LEFT, p.TOP);
-		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-130, (innerHeight-200), 240, 430);
+		p.text('1. Click on centre circle to switch on the audio \n\n2. Click on the sensor number to connect and access the settings for each sensor \n\n3. Click on the grey squares to turn on midi or buffer instrument', (innerWidth/2)-125, (innerHeight-200), 240, 430);
 
   }
 
@@ -973,7 +978,7 @@ function drawSensorSettings() {
       ? margin
       : innerWidth - boxWidth - margin;
 
-    const y = row * boxHeight;
+    const y = margin+ row * boxHeight;
 
     // Box outline
     p.stroke(p.color(0, 102, 153));
