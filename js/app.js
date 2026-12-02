@@ -446,7 +446,7 @@ function drawSensors(){
 	);
 
 	drawCircularBar(
-	    sensorData[i].aPitch,
+	    sensorData[i].aPitch-64,
 	    127,
 	    43,
 	    2,
@@ -454,7 +454,7 @@ function drawSensors(){
 	);
 
 	drawCircularBar(
-	    sensorData[i].aRoll,
+	    sensorData[i].aRoll-64,
 	    127,
 	    40,
 	    2,
@@ -462,7 +462,7 @@ function drawSensors(){
 	);
 
 	drawCircularBar(
-	    sensorData[i].aYaw,
+	    sensorData[i].aYaw-64,
 	    127,
 	    37,
 	    2,
