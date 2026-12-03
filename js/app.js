@@ -1096,7 +1096,7 @@ p.mousePressed = function() {
 
   if (loading == num_sensors) {
 
-		const scale = getCircleScale();
+		scale = getCircleScale();
 
 
     // Keep original circular sensor selection unchanged
