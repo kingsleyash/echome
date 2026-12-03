@@ -1132,10 +1132,10 @@ p.mousePressed = function() {
 //(innerHeight / 6) * scale
     // Keep original central audio start control unchanged
     if (
-      p.mouseX > ((innerWidth / 2) - ((innerHeight / 6) * scale)) &&
-      p.mouseX < ((innerWidth / 2) + ((innerHeight / 6) * scale)) &&
-      p.mouseY > (((innerHeight / 2)-50) - ((innerHeight / 6) * scale)) &&
-      p.mouseY < (((innerHeight / 2)-50) + ((innerHeight / 6) * scale))
+      p.mouseX > ((innerWidth / 2) - ((innerHeight / 6) * scale1)) &&
+      p.mouseX < ((innerWidth / 2) + ((innerHeight / 6) * scale1)) &&
+      p.mouseY > (((innerHeight / 2)-50) - ((innerHeight / 6) * scale1)) &&
+      p.mouseY < (((innerHeight / 2)-50) + ((innerHeight / 6) * scale1))
     ) {
       console.log("Starting Audio");
       startAudio();
