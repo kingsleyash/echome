@@ -1096,10 +1096,13 @@ p.mousePressed = function() {
 
   if (loading == num_sensors) {
 
+		const scale = getCircleScale();
+
+
     // Keep original circular sensor selection unchanged
     for (let i = 0; i < num_sensors; i++) {
-      let x = 200 * p.sin(i * (p.TWO_PI / num_sensors));
-      let y = 200 * p.cos(i * (p.TWO_PI / num_sensors));
+			let x = (innerWidth/7) * scale * p.sin(i * (p.TWO_PI / num_sensors));
+			let y = (innerHeight/6) * scale * p.cos(i * (p.TWO_PI / num_sensors));
 
       if (
         p.mouseX > (((innerWidth / 2) + x) - 50) &&
