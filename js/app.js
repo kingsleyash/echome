@@ -1128,13 +1128,14 @@ p.mousePressed = function() {
 				folderButton[current_sensor].show();
       }
     }
-
+//innerWidth / 2, innerHeight / 2 - 50
+//(innerHeight / 6) * scale
     // Keep original central audio start control unchanged
     if (
-      p.mouseX > ((innerWidth / 2) - innerHeight / 12) &&
-      p.mouseX < ((innerWidth / 2) + innerHeight / 12) &&
-      p.mouseY > ((innerHeight / 2) - innerHeight / 12) &&
-      p.mouseY < ((innerHeight / 2) + innerHeight / 12)
+      p.mouseX > ((innerWidth / 2) - ((innerHeight / 6) * scale)) &&
+      p.mouseX < ((innerWidth / 2) + ((innerHeight / 6) * scale)) &&
+      p.mouseY > (((innerHeight / 2)-50) - ((innerHeight / 6) * scale)) &&
+      p.mouseY < (((innerHeight / 2)-50) + ((innerHeight / 6) * scale))
     ) {
       console.log("Starting Audio");
       startAudio();
